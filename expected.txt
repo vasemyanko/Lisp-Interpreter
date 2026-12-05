@@ -1,0 +1,929 @@
+2
+2
+7
+7
+5
+5
+unknown
+T
+T
+()
+()
+T
+()
+()
+T
+()
+T
+T
+()
+T
+T
+()
+()
+T
+T
+T
+()
+T
+T
+()
+T
+()
+()
+()
+a
+b
+(quote T)
+()
+yes
+no
+b
+first
+()
+found
+5
+30
+3
+0
+7
+-3
+0
+-2
+12
+-10
+0
+12
+4
+3
+-4
+0
+1
+0
+-1
+0
+T
+()
+T
+()
+(function (a b) (add a b))
+(function () 42)
+(function (x) (add x 1))
+(function (x) (add x 1))
+(function (x) (mul x x))
+25
+(function (a b) (add a b))
+15
+(function (x) (mul x 2))
+(function (y) (add (double y) y))
+15
+(function (x) (add x 1))
+10
+j
+(function (a b) (add a b))
+15
+a
+(b c)
+10
+(20 30)
+hello
+()
+(a b)
+(c d)
+a
+((b c) d)
+()
+(a b)
+b
+c
+(c)
+()
+a
+(b)
+a
+(b c)
+(10 20 30 40)
+10
+(20 30 40)
+(function (lst) (car (cdr lst)))
+green
+8
+20
+a
+(b c)
+30
+42
+3
+(function (n) (mul n 3))
+21
+()
+(1)
+(1 2 3)
+(a b c)
+(5 20)
+((1 2) (3 4))
+(() 1 2)
+10
+(20 30)
+50
+(50 100)
+(function (a b) (list a b))
+(7 8)
+(() ())
+(1 2 3)
+42
+hello
+(a b c)
+()
+8
+(1 2 3)
+a
+(b c)
+100
+100
+15
+(function (n) (print (mul n n)))
+36
+7
+120
+10
+64
+64
+720
+"hello"
+"Hello world!"
+""
+"123"
+"(a b c)"
+"hello; world"
+"Rust is awesome"
+"Rust is awesome"
+("hello" "world")
+(a . "hello")
+()
+T
+()
+"Hello\nWorld"
+"Hello\tWorld"
+"He said \"hello\""
+"C:\\Users\\Documents"
+"First\rSecond"
+"\\"
+"\""
+"hello\\world"
+"unknown\\q"
+("a\nb" "c\td")
+"Hello\nWorld"
+"Hello\nWorld"
+T
+T
+T
+()
+()
+()
+()
+()
+T
+()
+"Hello world"
+T
+()
+T
+"Hello World!"
+"abc"
+"hello"
+""
+""
+"hello"
+"hello"
+"123456"
+"Hello\nWorld"
+"abc"
+"Hello"
+"World"
+"Hello World"
+T
+"ac"
+5
+0
+1
+12
+5
+5
+11
+1
+1
+1
+4
+2
+1
+6
+"Rust"
+4
+5
+5
+"hel"
+"ell"
+"hello"
+"o"
+""
+""
+""
+"world"
+"é"
+"好世"
+"😀"
+"\n"
+"cde"
+"abcdef"
+"bcd"
+"ell"
+3
+T
+T
+()
+()
+()
+T
+()
+()
+()
+T
+T
+T
+T
+()
+()
+"hello"
+T
+()
+()
+()
+()
+()
+()
+()
+()
+()
+T
+()
+T
+T
+T
+()
+()
+T
+()
+T
+()
+()
+T
+()
+T
+()
+T
+()
+T
+(a b c)
+T
+()
+()
+T
+120
+"Hello, Rust!"
+"Hello world!"
+"Hello, Lisp!"
+"Hello, World!"
+"abc"
+12
+T
+"string program.lisp"
+"Hello, Rust!"
+"Hello, Rust!"
+120
+10
+30
+12
+42
+5
+"Hello World"
+1
+(10 10 10)
+99
+let-temp
+100
+20
+100
+30
+20
+30
+100
+100
+110
+100
+(function (n) (let ((result (mul n n))) result))
+25
+64
+(function (a b) (let ((total (add a b))) total))
+30
+49
+(function (n) (let ((n 100)) n))
+100
+(function (n) (add (let ((n 100)) n) n))
+105
+(function (n) (if (lt n 2) 1 (let ((previous (let-factorial (sub n 1)))) (mul n previous))))
+1
+1
+120
+720
+100
+(function () scope-test)
+100
+20
+100
+40
+100
+42
+10
+15
+30
+9
+15
+"Hello World"
+1
+30
+15
+15
+15
+100
+10
+100
+50
+sequential-temp
+(function (n) (let* ((a n) (b (mul a a))) b))
+49
+100
+(function (x) (mul x x))
+(function (a b) (add a b))
+(function () 42)
+(function (x) x)
+(function (x) (mul x x))
+25
+64
+(function (a b) (add a b))
+30
+(function () 42)
+42
+(function (name) (concat "Hello, " name))
+"Hello, Rust"
+(function (x) x)
+"hello"
+(a b c)
+10
+25
+30
+42
+100
+"hello"
+1
+(7 7 7)
+25
+15
+30
+30
+36
+11
+9
+(function (f x) (f x))
+25
+30
+(function (f x) (f (f x)))
+12
+20
+16
+(function (f x) (f (f (f x))))
+3
+24
+(function (f a b) (f a b))
+30
+42
+5
+a
+(function () (lambda (x) (mul x x)))
+(function (x) (mul x x))
+25
+81
+(function (x) (mul x x))
+49
+(function () (lambda (x) (add x 1)))
+11
+12
+(function (flag) (if flag (lambda (x) (add x 1)) (lambda (x) (sub x 1))))
+11
+9
+36
+12
+((function (x) (add x 1)) (function (x) (mul x 2)))
+11
+20
+64
+(function (x) (lambda (y) (add x y)))
+(function (y) (add x y))
+15
+25
+(function (y) (add x y))
+30
+25
+(function (x) (lambda (y) (mul x y)))
+(function (y) (mul x y))
+21
+30
+125
+30
+(function () n)
+42
+(function (name) (concat prefix name))
+"Hello, Rust"
+"Hello, Lisp"
+100
+(function () lexical-test)
+20
+20
+100
+15
+15
+35
+(function () lexical-test)
+100
+100
+200
+200
+(function (a) (lambda (b) (lambda (c) (add a (add b c)))))
+60
+(function (b) (lambda (c) (add a (add b c))))
+(function (c) (add a (add b c)))
+30
+40
+(function (c) (add a (add b c)))
+125
+30
+(function (a) (lambda () a))
+50
+(function (n) (if (lt n 2) 1 (mul n (lambda-factorial (sub n 1)))))
+1
+1
+120
+720
+(function (n) (if (lt n 2) n (add (lambda-fibonacci (sub n 1)) (lambda-fibonacci (sub n 2)))))
+0
+1
+8
+55
+(function (f g) (lambda (x) (f (g x))))
+(function (x) (f (g x)))
+12
+22
+(function (x) (f (g x)))
+11
+21
+(function (f) (lambda (x) (f (f x))))
+(function (x) (f (f x)))
+12
+(function (x) (f (f x)))
+81
+(1 2 3)
+(1 4 9 16 25)
+(2 3 4)
+(10 20 30)
+(0 1 2)
+()
+(25)
+(42 42 42)
+(1 2 3)
+("Hello!" "World!")
+(a c e)
+((b) (d))
+((1 1) (2 2) (3 3))
+((a b) (c d))
+(function (x) (mul x x))
+(4 16 36)
+(function (x) (mul x 2))
+(2 4 6)
+(6 7 8)
+(3 6 9)
+(11 12 13)
+((2 4) (6 8))
+(1 4 9)
+(x y z)
+999
+(map-symbol-test)
+(1 2 3)
+(4 5)
+(2 4 6)
+(1 3 5)
+(1 2 3)
+()
+()
+(5)
+()
+(2 2)
+(3 1 2)
+("hello" "world")
+((b c) (e f))
+(() ())
+(a b)
+("abc" "hello")
+(function (x) (eq? (rem x 2) 0))
+(2 4 6)
+(function (x) (lt 0 x))
+(1 2)
+(function (n) (lambda (x) (lt x n)))
+(1 2 3)
+(1)
+(1 2)
+((a 1) (a 3))
+999
+(filter-symbol-test)
+(1 2 3)
+(4 16 36)
+(1 4 9)
+(4 6)
+()
+15
+120
+16
+0
+1
+100
+5
+4
+10
+9
+2
+4
+3
+42
+"Hello World"
+"Start: abc"
+""
+(4 3 2 1)
+(c b a)
+((c d) (a b))
+6
+9
+999
+(reduce-symbol-test)
+(function (a b) (add a b))
+15
+(function (a b) (mul a b))
+24
+(function (n) (lambda (a b) (add a (mul b n))))
+12
+60
+30
+6
+16
+55
+12
+56
+48
+0
+21
+(function (f) (lambda (items) (map f items)))
+(function (items) (map f items))
+(1 4 9 16)
+(function (items) (map f items))
+(2 4 6)
+(function (f) (lambda (items) (filter f items)))
+(function (items) (filter f items))
+(2 4 6)
+(function (items) (filter f items))
+(1 2 3)
+(function (f initial) (lambda (items) (reduce f initial items)))
+(function (items) (reduce f initial items))
+15
+(function (items) (reduce f initial items))
+120
+0
+1
+(function (items) (sum-all (square-all (keep-even items))))
+56
+120
+0
+0
+(function (items) (reduce (lambda (a b) (cons b a)) () items))
+(5 4 3 2 1)
+(c b a)
+()
+(function (items) (reduce (lambda (a b) (add a 1)) 0 items))
+4
+2
+0
+56
+81
+T
+()
+15
+(4 9 16)
+(2 4 6)
+120
+0
+(macro (x) x)
+(macro (x) (list (quote add) x 1))
+(macro (x y) (list (quote add) x y))
+(macro () 42)
+(macro () (list (quote add) 1 2))
+(macro (condition body) (list (quote if) condition body ()))
+(macro (x) (list (quote quote) x))
+(macro (x) x)
+(macro (x) x)
+(macro (x) (list (quote add) x 1))
+(macro (x) (list (quote add) x 1))
+T
+()
+()
+macro
+((x) x)
+T
+()
+(macro (x) x)
+(macro (x) x)
+(macro (x) (list (quote add) x 1))
+(macro (x) (list (quote add) x 1))
+(macro (x) (list (quote sub) x 1))
+(macro (x) (list (quote sub) x 1))
+(macro (x y) (list (quote add) x y))
+(macro (x y) (list (quote add) x y))
+(macro () 42)
+(macro () 42)
+(macro (x) (list (quote quote) x))
+(macro (x) (list (quote quote) x))
+(macro (condition body) (list (quote if) condition () body))
+(macro (condition body) (list (quote if) condition () body))
+(macro (condition body) (list (quote if) condition body ()))
+(macro (condition body) (list (quote if) condition body ()))
+macro
+((x) (list (quote add) x 1))
+T
+()
+()
+T
+()
+(macro (x) (list (quote add) x 1))
+T
+macro
+(macro (x) x)
+(macro (x) x)
+(macro (x) (list (quote add) x 10))
+(macro (x) (list (quote add) x 10))
+100
+100
+(macro () 42)
+(macro () 42)
+0
+(macro () (set macro-side-effect 100))
+0
+(macro () (div 1 0))
+(macro () (div 1 0))
+0
+42
+5
+"hello"
+(a b c)
+11
+1
+-4
+7
+12
+9
+9
+30
+15
+42
+21
+25
+(add 2 3)
+(mul 4 5)
+(div 1 0)
+hello
+(a b c)
+"hello"
+999
+macro-raw-symbol
+(macro (x) 42)
+42
+0
+42
+0
+42
+()
+30
+()
+()
+42
+()
+30
+()
+()
+0
+()
+0
+20
+20
+()
+20
+40
+40
+11
+19
+30
+51
+50
+x
+(function (n) (increment n))
+100
+21
+(2 3 4)
+(1 2)
+6
+(add 10 1)
+(add (mul 2 3) 1)
+(sub 10 1)
+(add 10 20)
+(add (mul 2 3) (add 4 5))
+42
+(add 2 3)
+42
+(quote (add 2 3))
+(quote hello)
+42
+(add 20 1)
+(if T 42 ())
+(if () 42 ())
+(if T () 42)
+(if () () 42)
+(if (lt 2 3) (add 10 20) ())
+(if (lt 2 3) () (add 10 20))
+(if () (div 1 0) ())
+(if T () (div 1 0))
+42
+"hello"
+()
+hello
+(add 2 3)
+(mul 4 5)
+(unknown-function 1 2)
+(quote (a b c))
+(map-square 5)
+(if T 10 20)
+0
+(if T (set macroexpand-counter 100) ())
+0
+(if () () (set macroexpand-counter 200))
+0
+(add (div 1 0) 1)
+(div 1 0)
+300
+300
+11
+(add (increment 10) 1)
+(macro (x) (list (quote increment) x))
+(increment 10)
+(add 10 1)
+11
+(macro (x) (list (quote add) x x))
+(add (increment 5) (increment 5))
+12
+(add 10 1)
+(sub 20 1)
+(add 10 20)
+(increment 99)
+(add 99 1)
+100
+(add 10 1)
+(add n 1)
+(macro (variable) (list (quote set) variable (list (quote add) variable 1)))
+(macro (variable) (list (quote set) variable (list (quote sub) variable 1)))
+10
+11
+11
+12
+12
+11
+11
+10
+10
+-1
+0
+-1
+(set counter (add counter 1))
+(set counter (sub counter 1))
+(macro (first second) (list (quote car) (list (quote cdr) (list (quote list) first second))))
+20
+12
+"world"
+()
+42
+(c d)
+0
+11
+11
+13
+13
+102
+102
+(macro (a b) (list (quote let) (list (list (quote swap-temp-a) a) (list (quote swap-temp-b) b)) (list (quote begin) (list (quote set) a (quote swap-temp-b)) (list (quote set) b (quote swap-temp-a)))))
+10
+20
+10
+20
+10
+20
+10
+20
+"hello"
+"world"
+"hello"
+"world"
+"hello"
+(1 2 3)
+(a b c)
+(1 2 3)
+(a b c)
+(1 2 3)
+(macro (condition first second) (list (quote if) condition second first))
+20
+10
+20
+10
+42
+42
+"yes"
+"no"
+(if condition b a)
+T
+0
+1
+2
+3
+5
+5
+4
+5
+5
+100
+200
+100
+200
+100
+(function (n) (lambda (x) (macro-add x n)))
+(function (x) (macro-add x n))
+15
+25
+(function (x) (macro-add x n))
+15
+10
+120
+21
+6
+()
+(6 7 8)
+(11 12 13)
+(2 3 4 5 6)
+(0 1 2)
+(1 2 3)
+(4 5)
+15
+100
+(0 0 3 4 5)
+9
+(x x x)
+((add x 1) (add x 1) (add x 1))
+0
+(set final-counter (add final-counter 1))
+0
+1
+1
+3
+3
+()
+3
+()
+3
+4
+4
+5
+5
+36
+1
+30
+36
+60
+0
+0
+60
+2
+0
+3
+0
+4
