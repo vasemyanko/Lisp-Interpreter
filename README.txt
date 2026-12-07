@@ -2,7 +2,19 @@ Lisp S-Expression Interpreter
 
 A small Lisp dialect implemented in Rust. The interpreter tokenizes, parses, evaluates, and prints symbolic expressions (S-expressions). It supports global and local environments, dynamic and lexical scoping, higher-order functions, macros, file loading, and an interactive REPL.
 
-Status: Parts 1–18 complete; 929/929 automated tests passing, as reported at the end of development.
+Status: The interpreter supports 17 structured test suites, including 929 migrated regression assertions. The expected native Rust test count is 160.
+
+Project justification
+
+The purpose of this project is to demonstrate how a programming language can be implemented from first principles, from reading source text to evaluating expressions and producing results. Lisp was selected because its uniform S-expression syntax provides a compact foundation for exploring recursion, symbolic computation, evaluation rules, and the relationship between code and data.
+
+Rust provides a useful implementation language because its enums, pattern matching, ownership model, and boxed recursive types make the representation and manipulation of language structures explicit. Implementing the interpreter directly, rather than relying on an existing Lisp runtime, makes tokenization, parsing, environment lookup, function application, and macro expansion observable and understandable.
+
+The project extends beyond basic arithmetic and list processing to demonstrate dynamic and lexical scoping, closures, higher-order functions, and macros. These features connect programming language theory with practical implementation decisions. The interactive REPL and loadable Lisp libraries provide a way to experiment with the language and combine its features in larger programs.
+
+The testing architecture is justified by the need to verify both individual operations and interactions between language features. Native Rust tests and readable Lisp test suites provide complementary coverage, while isolated environments, expected-error checks, and printed-output assertions make failures easier to reproduce and diagnose. Preserving the original 929 regression assertions helps ensure that improvements to the implementation do not invalidate previously supported behavior. The final testing configuration uses Rust and Cargo without additional testing libraries, keeping the project straightforward to build, inspect, and distribute.
+
+The goal is an educational, extensible interpreter with documented behavior and limitations, rather than a complete implementation of an existing Lisp standard.
 
 Getting started
 
@@ -10,13 +22,13 @@ Install Rust and Cargo, then open a terminal in the sexpression project director
 
     cargo build
 
-No separate Lisp runtime is needed.
-
 Running the interpreter
 
 Interactive mode:
 
-    cargo run -- repl
+    cargo run
+
+The command cargo run -- repl also opens the REPL.
 
 Example session:
 
@@ -32,16 +44,15 @@ Example session:
 
 Parenthesized expressions may span multiple lines. The continuation prompt appears until parentheses are balanced. Definitions persist within a session. Type exit to quit.
 
-Automated test mode:
+Automated testing:
 
-    cargo run
-    cat results.txt
+    cargo test --all-targets
 
-The program reads test.txt and expected.txt, compares printed results, and writes pass/fail information to results.txt. Each line in test.txt must have exactly one corresponding expected output on the same line in expected.txt. Tests share a global environment, so order matters. Keep the supplied Lisp library files in the working directory.
+For readable suite reports, run:
 
-    wc -l test.txt expected.txt
+    cargo run --example test_runner -- --quiet
 
-Expected final summary: 929/929 tests passed.
+Testing is separate from normal interpreter execution. Run commands from the project root so that relative Lisp library paths resolve correctly. See Testing infrastructure below for details.
 
 Supported operations
 
@@ -186,7 +197,7 @@ Implementation
 The recursive Rust representation is:
 
     #[derive(Debug, PartialEq, Clone)]
-    enum SExpression {
+    pub enum SExpression {
         Atom(String),
         String(String),
         Pair(Box<SExpression>, Box<SExpression>),
@@ -202,34 +213,176 @@ Processing stages: tokenize -> parse_expression -> eval -> print_expression.
 
 Global bindings use a vector of name/value pairs. Lookup searches the local stack before the global environment. Built-in operators take precedence over user-defined bindings in ordinary evaluation. Named functions push a temporary local frame; closures install their captured local environment and restore the caller’s environment afterward. Macro expansion binds raw arguments and restores the caller’s stack before evaluating the expansion. apply_function_values handles already evaluated arguments for higher-order functions.
 
+Testing infrastructure
+
+The final project includes the following ten testing methods and supporting capabilities:
+
+1. Native Rust testing
+   Rust's built-in test framework verifies interpreter behavior, the test format parser, suite execution, and command-line option handling.
+
+2. Structured test file format
+   Plain-text .test files describe named test cases, Lisp expressions, and expected results without requiring additional Rust code.
+
+3. Custom test suite runner
+   The runner parses suites, evaluates expressions, compares expectations, and reports assertion and case totals. Ordinary assertion failures do not prevent subsequent assertions from running.
+
+4. Expected-error testing
+   Tests can require an error containing a specified substring or an exact error message. Matching is case-sensitive.
+
+5. Environment isolation and setup
+   Each named case receives a fresh interpreter environment. Assertions within a case share that environment. Optional suite setup runs before every selected case. If setup fails, the remaining setup and case assertions are skipped. External file side effects are not isolated.
+
+6. Migrated legacy regression tests
+   tests/suites/legacy.test preserves all 929 original assertions in their original order within one named case, retaining their shared environment.
+
+7. Feature-specific test suites
+   Seventeen suite files organize coverage by language feature, including integration, setup, output, and legacy regression coverage.
+
+8. Detailed failure reporting
+   Reports identify the failing case, assertion number, source line, expression, expected result, and actual result. Value mismatches can include the first differing character and visible whitespace. Summaries include passed, failed, and skipped assertions.
+
+9. Command-line testing
+   The dedicated example executable discovers .test files and supports suite selection, case filtering, listing, concise reports, and help.
+
+10. Printed-output testing
+    Tests can verify the ordered output of Lisp print operations separately from the returned value, including output produced before an error. Capture records interpreter print operations rather than arbitrary operating-system standard output.
+
+Test file format
+
+    Directive       Meaning
+    --------------  -----------------------------------------------
+    [setup]         Optional setup section before named cases
+    [test NAME]     Start a named test case
+    => VALUE        Expected printed representation of return value
+    !> MESSAGE      Expected error containing MESSAGE
+    !=> MESSAGE     Expected exact error message
+    >> VALUE        Expected printed output line (repeat in order)
+    >>!             Require no printed output
+    ; comment       Comment-only line
+
+Example suite:
+
+    [setup]
+    (set base 10)
+    => 10
+
+    [test arithmetic]
+    (add base 5)
+    => 15
+    >>!
+
+    [test multiline expression]
+    (add
+        (mul 2 3)
+        base)
+    => 16
+
+    [test division by zero]
+    (div base 0)
+    !=> Division by zero
+
+    [test printed output]
+    (list (print base) (print 20))
+    => (10 20)
+    >> 10
+    >> 20
+
+Every expression must have a value or error expectation. Output directives follow that expectation. Omitting output directives means output is not checked. Blank lines and comment-only lines are permitted. Each case must have a unique name and at least one assertion. A setup section, if present, must precede all cases.
+
+Testing commands
+
+    cargo test --all-targets
+        Run all native tests, including command-line runner tests.
+
+    cargo test --test interpreter_tests
+        Run direct interpreter tests.
+
+    cargo test --test parser_tests
+        Test the structured test file parser.
+
+    cargo test --test suite_tests
+        Run registered suites and runner tests.
+
+    cargo test --example test_runner
+        Test command-line option handling.
+
+    cargo test suite_legacy -- --nocapture
+        Run the 929 migrated legacy assertions and display the report.
+
+    cargo run --example test_runner
+        Discover and execute all external suites with detailed reports.
+
+    cargo run --example test_runner -- --quiet
+        Execute all external suites with concise reports.
+
+    cargo run --example test_runner -- --suite macros
+        Execute the macros suite.
+
+    cargo run --example test_runner -- --filter closure
+        Select named cases containing the pattern (case-insensitive).
+
+    cargo run --example test_runner -- --list
+        List available suite and case names.
+
+    cargo run --example test_runner -- --help
+        Display supported options.
+
+Suite selection and case filtering can be combined. The command-line runner returns exit status 0 for success, 1 for assertion failures, and 2 for command or runner errors.
+
+Expected final testing inventory
+
+    Direct interpreter tests       41
+    Test format parser tests       40
+    Runner and suite tests         71
+    Command-line tests              8
+    Total native Rust tests       160
+    External suite files           17
+    Migrated legacy assertions    929
+
+The legacy assertions are executed within the suite tests and are not additional native Rust test functions. Use the commands above to verify the expected test counts.
+
 Project structure
 
     sexpression/
         Cargo.toml
         Cargo.lock
-        src/
-            main.rs
-        test.txt
-        expected.txt
-        results.txt
+        README.txt
         functional.lisp
         macros.lisp
         integration.lisp
-        README.txt
+        src/
+            lib.rs
+            main.rs
+        examples/
+            test_runner.rs
+        tests/
+            interpreter_tests.rs
+            parser_tests.rs
+            suite_tests.rs
+            common/
+                mod.rs
+                test_parser.rs
+                test_runner.rs
+            suites/
+                arithmetic.test
+                closures.test
+                control_flow.test
+                errors.test
+                functions.test
+                higher_order.test
+                integration.test
+                legacy.test
+                lists.test
+                macros.test
+                output.test
+                parser.test
+                predicates.test
+                scoping.test
+                setup.test
+                strings.test
+                variables.test
 
-Development status
-
-    Parts 1–8   Core parser, evaluator, environments and functions
-    Part 9      Comments
-    Part 10     List function
-    Part 11     Print function
-    Part 12     Multiline REPL
-    Part 13     File loading
-    Part 14     Strings                  303 tests
-    Part 15     Let expressions          365 tests
-    Part 16     Lambda functions         493 tests
-    Part 17     Higher-order functions   630 tests
-    Part 18     Macros                   929 tests
+src/lib.rs contains the interpreter implementation and output capture support. src/main.rs provides the interactive REPL. The tests/common directory contains shared testing infrastructure. The examples directory contains the standalone command-line test runner. Additional Lisp fixtures referenced by tests must remain in the project.
 
 Known limitations
 
@@ -241,11 +394,9 @@ Known limitations
 -   macroexpand expands only a named outermost macro once and may differ from normal evaluation when a macro name conflicts with a built-in operator.
 -   Deep recursion or large lists may exhaust the Rust call stack. Tail-call optimization and macro expansion limits are not implemented.
 -   The REPL supports multiline parenthesized expressions, not unfinished strings or general multiple-expression input on one line.
--   The test harness treats parsing and evaluation errors as failures; expected-error cases must be checked manually. Test inputs must be one expression per line.
+-   Structured tests compare textual return representations and captured Lisp print output. Output directives trim surrounding whitespace; capture is thread-local and is not designed for nested capture or panic recovery.
 -   Global definitions are not saved automatically between sessions.
 
 Possible future work
 
 Strict function argument validation, variadic parameters, quasiquote and unquote, first-class built-in functions, hygienic macros, improved diagnostics, and tail-call optimization.
-
-Documentation updated for the completion of Part 18. The final test count reflects the reported project results; this README was prepared from the earlier README and development history, not a fresh build of the final Rust source.

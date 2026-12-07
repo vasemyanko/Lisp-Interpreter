@@ -1,0 +1,98 @@
+; Interpreter error handling and recovery
+
+[test division by zero]
+(div 10 0)
+!> Division by zero
+
+[test unterminated string]
+"hello
+!=> Unterminated string
+
+[test unterminated string substring]
+"hello
+!> Unterminated
+
+[test trailing tokens]
+(add 2 3) (add 4 5)
+!=> Unexpected trailing tokens
+
+[test too few macro arguments]
+(defmacro identity (x) x)
+=> (macro (x) x)
+
+(identity)
+!=> Too few macro arguments
+
+[test too many macro arguments]
+(defmacro identity (x) x)
+=> (macro (x) x)
+
+(identity 10 20)
+!=> Too many macro arguments
+
+[test recovery after arithmetic error]
+(div 10 0)
+!> Division by zero
+
+(add 10 20)
+=> 30
+
+[test recovery after tokenizer error]
+"hello
+!=> Unterminated string
+
+(add 5 5)
+=> 10
+
+[test recovery after trailing tokens]
+(add 2 3) (add 4 5)
+!=> Unexpected trailing tokens
+
+(mul 4 5)
+=> 20
+
+[test global environment survives error]
+(set x 100)
+=> 100
+
+(div 10 0)
+!> Division by zero
+
+x
+=> 100
+
+[test local environment cleanup]
+(set x 100)
+=> 100
+
+(let ((x 20)) (div 10 0))
+!> Division by zero
+
+x
+=> 100
+
+[test macro environment cleanup]
+(set x 100)
+=> 100
+
+(defmacro broken (x) (div 1 0))
+=> (macro (x) (div 1 0))
+
+(broken 5)
+!> Division by zero
+
+x
+=> 100
+
+[test closure environment cleanup]
+(set x 100)
+=> 100
+
+(set broken-closure (lambda (x) (div 1 0)))
+=> (function (x) (div 1 0))
+
+(broken-closure 5)
+!> Division by zero
+
+x
+=> 100

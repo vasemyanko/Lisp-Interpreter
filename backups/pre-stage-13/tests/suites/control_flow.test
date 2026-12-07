@@ -1,0 +1,39 @@
+; Conditional evaluation
+
+[test true condition]
+(if T 10 20)
+=> 10
+
+[test false condition]
+(if () 10 20)
+=> 20
+
+[test computed condition]
+(if (lt 2 5) 'yes 'no)
+=> yes
+
+[test nested conditional]
+(if T (if () 1 2) 3)
+=> 2
+
+[test lazy true branch]
+(if T 100 (div 1 0))
+=> 100
+
+[test lazy false branch]
+(if () (div 1 0) 200)
+=> 200
+
+[test conditional assignment]
+(set x 0)
+=> 0
+
+(if T (set x 10) (set x 20))
+=> 10
+
+x
+=> 10
+
+[test nested comparisons]
+(if (lt (add 2 3) 10) 'small 'large)
+=> small

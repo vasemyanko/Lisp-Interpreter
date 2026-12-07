@@ -1,0 +1,49 @@
+; Local environments and scoping
+
+[setup]
+(set x 100)
+=> 100
+
+[test local binding]
+(let ((x 10)) x)
+=> 10
+
+[test global binding preserved]
+(let ((x 10)) x)
+=> 10
+
+x
+=> 100
+
+[test multiple bindings]
+(let ((a 10) (b 20)) (add a b))
+=> 30
+
+[test nested scopes]
+(let ((x 10))
+    (let ((x 20))
+        x))
+=> 20
+
+[test parallel bindings]
+(let ((x 10) (y x)) y)
+=> 100
+
+[test sequential bindings]
+(let* ((x 10) (y x)) y)
+=> 10
+
+[test sequential shadowing]
+(let* ((x 10) (x (add x 5))) x)
+=> 15
+
+[test empty bindings]
+(let () x)
+=> 100
+
+[test scope recovery]
+(let ((x 10)) (div 1 0))
+!> Division by zero
+
+x
+=> 100

@@ -1,0 +1,46 @@
+; Combined interpreter features
+
+[test functional library]
+(load "functional.lisp")
+=> 56
+
+[test macro library]
+(load "macros.lisp")
+=> T
+
+(set counter 10)
+=> 10
+
+(incf counter)
+=> 11
+
+[test complete integration file]
+(load "integration.lisp")
+=> 36
+
+integration-counter
+=> 1
+
+[test closures and higher order functions]
+(def make-multiplier (n)
+    (lambda (x) (mul n x)))
+=> (function (n) (lambda (x) (mul n x)))
+
+(set triple (make-multiplier 3))
+=> (function (x) (mul n x))
+
+(map triple '(1 2 3 4))
+=> (3 6 9 12)
+
+[test strings and higher order functions]
+(map (lambda (x) (concat x "!"))
+    '("a" "b" "c"))
+=> ("a!" "b!" "c!")
+
+[test scoping and recursion]
+(let ((x 10))
+    (reduce
+        (lambda (a b) (add a b))
+        x
+        '(1 2 3)))
+=> 16

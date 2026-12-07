@@ -1,0 +1,57 @@
+; Global variable behavior
+
+[test unbound symbol]
+unknown-variable
+=> unknown-variable
+
+[test assignment]
+(set x 10)
+=> 10
+
+x
+=> 10
+
+[test reassignment]
+(set x 10)
+=> 10
+
+(set x 20)
+=> 20
+
+x
+=> 20
+
+[test computed assignment]
+(set x (add 10 20))
+=> 30
+
+x
+=> 30
+
+[test multiple variables]
+(set x 10)
+=> 10
+
+(set y 20)
+=> 20
+
+(add x y)
+=> 30
+
+[test list variable]
+(set items '(a b c))
+=> (a b c)
+
+(car items)
+=> a
+
+[test string variable]
+(set message "hello")
+=> "hello"
+
+message
+=> "hello"
+
+[test variable isolation]
+x
+=> x

@@ -1,0 +1,65 @@
+; User-defined functions
+
+[setup]
+(def square (x) (mul x x))
+=> (function (x) (mul x x))
+
+(def double (x) (mul x 2))
+=> (function (x) (mul x 2))
+
+(def sum-two (x y) (add x y))
+=> (function (x y) (add x y))
+
+[test single argument]
+(square 5)
+=> 25
+
+[test multiple arguments]
+(sum-two 10 20)
+=> 30
+
+[test evaluated argument]
+(square (add 2 3))
+=> 25
+
+[test nested functions]
+(square (double 3))
+=> 36
+
+[test negative argument]
+(square -4)
+=> 16
+
+[test function composition]
+(double (square 5))
+=> 50
+
+[test recursive factorial]
+(def factorial (n)
+    (if (lt n 2)
+        1
+        (mul n (factorial (sub n 1)))))
+=> (function (n) (if (lt n 2) 1 (mul n (factorial (sub n 1)))))
+
+(factorial 0)
+=> 1
+
+(factorial 5)
+=> 120
+
+[test recursive fibonacci]
+(def fib (n)
+    (if (lt n 2)
+        n
+        (add (fib (sub n 1))
+             (fib (sub n 2)))))
+=> (function (n) (if (lt n 2) n (add (fib (sub n 1)) (fib (sub n 2)))))
+
+(fib 0)
+=> 0
+
+(fib 1)
+=> 1
+
+(fib 10)
+=> 55

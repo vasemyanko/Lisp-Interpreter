@@ -1,0 +1,52 @@
+; Tokenization and S-expression parsing
+
+[test integer atom]
+42
+=> 42
+
+[test symbol atom]
+hello
+=> hello
+
+[test empty expression]
+()
+=> ()
+
+[test quoted atom]
+'hello
+=> hello
+
+[test quoted list]
+'(a b c)
+=> (a b c)
+
+[test nested list]
+'((a b) (c d))
+=> ((a b) (c d))
+
+[test nested quotation]
+''hello
+=> (quote hello)
+
+[test whitespace]
+(  add    2    3  )
+=> 5
+
+[test multiline expression]
+(add
+    (mul 2 3)
+    (mul 4 5))
+=> 26
+
+[test inline comment]
+(add 2 ; ignored text
+     3)
+=> 5
+
+[test string containing semicolon]
+"hello;world"
+=> "hello;world"
+
+[test string containing parentheses]
+"(hello)"
+=> "(hello)"

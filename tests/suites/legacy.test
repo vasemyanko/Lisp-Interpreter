@@ -1,0 +1,3720 @@
+; Automatically generated legacy regression suite
+; Original test order and shared environment preserved
+
+[test legacy regression]
+
+; Legacy test 1
+(set a 2)
+=> 2
+
+; Legacy test 2
+a
+=> 2
+
+; Legacy test 3
+(set x 7)
+=> 7
+
+; Legacy test 4
+x
+=> 7
+
+; Legacy test 5
+(set a 5)
+=> 5
+
+; Legacy test 6
+a
+=> 5
+
+; Legacy test 7
+unknown
+=> unknown
+
+; Legacy test 8
+(nil? ())
+=> T
+
+; Legacy test 9
+(nil? '())
+=> T
+
+; Legacy test 10
+(nil? 'a)
+=> ()
+
+; Legacy test 11
+(nil? (cons 'a ()))
+=> ()
+
+; Legacy test 12
+(atom? 'a)
+=> T
+
+; Legacy test 13
+(atom? '())
+=> ()
+
+; Legacy test 14
+(atom? '(a b))
+=> ()
+
+; Legacy test 15
+(atom? 'T)
+=> T
+
+; Legacy test 16
+(atom? (cons 'a 'b))
+=> ()
+
+; Legacy test 17
+(list? '())
+=> T
+
+; Legacy test 18
+(list? '(a b c))
+=> T
+
+; Legacy test 19
+(list? 'a)
+=> ()
+
+; Legacy test 20
+(list? (cons 'a '()))
+=> T
+
+; Legacy test 21
+(and? 'T 'T)
+=> T
+
+; Legacy test 22
+(and? () 'T)
+=> ()
+
+; Legacy test 23
+(and? 'T ())
+=> ()
+
+; Legacy test 24
+(and? 'a 'b)
+=> T
+
+; Legacy test 25
+(or? 'T ())
+=> T
+
+; Legacy test 26
+(or? () 'T)
+=> T
+
+; Legacy test 27
+(or? () ())
+=> ()
+
+; Legacy test 28
+(or? 'a 'b)
+=> T
+
+; Legacy test 29
+(eq? 'a 'a)
+=> T
+
+; Legacy test 30
+(eq? 'a 'b)
+=> ()
+
+; Legacy test 31
+(eq? 'T 'T)
+=> T
+
+; Legacy test 32
+(eq? () ())
+=> ()
+
+; Legacy test 33
+(eq? '(a) '(a))
+=> ()
+
+; Legacy test 34
+(eq? 'a '(a))
+=> ()
+
+; Legacy test 35
+(if 'T 'a 'b)
+=> a
+
+; Legacy test 36
+(if () 'a 'b)
+=> b
+
+; Legacy test 37
+(if 'T ''T ())
+=> (quote T)
+
+; Legacy test 38
+(if () ''T ())
+=> ()
+
+; Legacy test 39
+(if 'T 'yes missing-function)
+=> yes
+
+; Legacy test 40
+(if () missing-function 'no)
+=> no
+
+; Legacy test 41
+(cond (() a T b))
+=> b
+
+; Legacy test 42
+(cond (T first T second))
+=> first
+
+; Legacy test 43
+(cond (() first () second))
+=> ()
+
+; Legacy test 44
+(cond (() missing-function T found))
+=> found
+
+; Legacy test 45
+(add 2 3)
+=> 5
+
+; Legacy test 46
+(add 10 20)
+=> 30
+
+; Legacy test 47
+(add -4 7)
+=> 3
+
+; Legacy test 48
+(add 0 0)
+=> 0
+
+; Legacy test 49
+(sub 10 3)
+=> 7
+
+; Legacy test 50
+(sub 5 8)
+=> -3
+
+; Legacy test 51
+(sub 0 0)
+=> 0
+
+; Legacy test 52
+(sub -4 -2)
+=> -2
+
+; Legacy test 53
+(mul 3 4)
+=> 12
+
+; Legacy test 54
+(mul -2 5)
+=> -10
+
+; Legacy test 55
+(mul 0 100)
+=> 0
+
+; Legacy test 56
+(mul -3 -4)
+=> 12
+
+; Legacy test 57
+(div 12 3)
+=> 4
+
+; Legacy test 58
+(div 7 2)
+=> 3
+
+; Legacy test 59
+(div -9 2)
+=> -4
+
+; Legacy test 60
+(div 0 5)
+=> 0
+
+; Legacy test 61
+(rem 10 3)
+=> 1
+
+; Legacy test 62
+(rem 8 4)
+=> 0
+
+; Legacy test 63
+(rem -10 3)
+=> -1
+
+; Legacy test 64
+(rem 0 5)
+=> 0
+
+; Legacy test 65
+(lt 2 3)
+=> T
+
+; Legacy test 66
+(lt 3 2)
+=> ()
+
+; Legacy test 67
+(lt -1 0)
+=> T
+
+; Legacy test 68
+(lt 4 4)
+=> ()
+
+; Legacy test 69
+(function (a b) (add a b))
+=> (function (a b) (add a b))
+
+; Legacy test 70
+(function () 42)
+=> (function () 42)
+
+; Legacy test 71
+(set mri (function (x) (add x 1)))
+=> (function (x) (add x 1))
+
+; Legacy test 72
+mri
+=> (function (x) (add x 1))
+
+; Legacy test 73
+(set square (function (x) (mul x x)))
+=> (function (x) (mul x x))
+
+; Legacy test 74
+(square 5)
+=> 25
+
+; Legacy test 75
+(set add-two (function (a b) (add a b)))
+=> (function (a b) (add a b))
+
+; Legacy test 76
+(add-two 7 8)
+=> 15
+
+; Legacy test 77
+(set double (function (x) (mul x 2)))
+=> (function (x) (mul x 2))
+
+; Legacy test 78
+(set add-double (function (y) (add (double y) y)))
+=> (function (y) (add (double y) y))
+
+; Legacy test 79
+(add-double 5)
+=> 15
+
+; Legacy test 80
+(set get-value (function (x) (add x 1)))
+=> (function (x) (add x 1))
+
+; Legacy test 81
+(get-value 9)
+=> 10
+
+; Legacy test 82
+j
+=> j
+
+; Legacy test 83
+(def abc (a b) (add a b))
+=> (function (a b) (add a b))
+
+; Legacy test 84
+(abc 7 8)
+=> 15
+
+; Legacy test 85
+(car '(a b c))
+=> a
+
+; Legacy test 86
+(cdr '(a b c))
+=> (b c)
+
+; Legacy test 87
+(car '(10 20 30))
+=> 10
+
+; Legacy test 88
+(cdr '(10 20 30))
+=> (20 30)
+
+; Legacy test 89
+(car '(hello))
+=> hello
+
+; Legacy test 90
+(cdr '(hello))
+=> ()
+
+; Legacy test 91
+(car '((a b) c d))
+=> (a b)
+
+; Legacy test 92
+(cdr '((a b) c d))
+=> (c d)
+
+; Legacy test 93
+(car '(a (b c) d))
+=> a
+
+; Legacy test 94
+(cdr '(a (b c) d))
+=> ((b c) d)
+
+; Legacy test 95
+(car '(() a b))
+=> ()
+
+; Legacy test 96
+(cdr '(() a b))
+=> (a b)
+
+; Legacy test 97
+(car (cdr '(a b c)))
+=> b
+
+; Legacy test 98
+(car (cdr (cdr '(a b c))))
+=> c
+
+; Legacy test 99
+(cdr (cdr '(a b c)))
+=> (c)
+
+; Legacy test 100
+(cdr (cdr (cdr '(a b c))))
+=> ()
+
+; Legacy test 101
+(car (car '((a b) (c d))))
+=> a
+
+; Legacy test 102
+(cdr (car '((a b) (c d))))
+=> (b)
+
+; Legacy test 103
+(car (cons 'a '(b c)))
+=> a
+
+; Legacy test 104
+(cdr (cons 'a '(b c)))
+=> (b c)
+
+; Legacy test 105
+(set testlist '(10 20 30 40))
+=> (10 20 30 40)
+
+; Legacy test 106
+(car testlist)
+=> 10
+
+; Legacy test 107
+(cdr testlist)
+=> (20 30 40)
+
+; Legacy test 108
+(def second-item (lst) (car (cdr lst)))
+=> (function (lst) (car (cdr lst)))
+
+; Legacy test 109
+(second-item '(red green blue))
+=> green
+
+; Legacy test 110
+(add 3 5) ; addition
+=> 8
+
+; Legacy test 111
+(mul 4 5) ; multiplication
+=> 20
+
+; Legacy test 112
+(car '(a b c)) ; first element
+=> a
+
+; Legacy test 113
+(cdr '(a b c)) ; remaining elements
+=> (b c)
+
+; Legacy test 114
+(add 10 20);no space before comment
+=> 30
+
+; Legacy test 115
+42;number with comment
+=> 42
+
+; Legacy test 116
+(add 1 2) ; ignore (mul 9 9)
+=> 3
+
+; Legacy test 117
+(def triple (n) (mul n 3)) ; define function
+=> (function (n) (mul n 3))
+
+; Legacy test 118
+(triple 7) ; call function
+=> 21
+
+; Legacy test 119
+(list)
+=> ()
+
+; Legacy test 120
+(list 1)
+=> (1)
+
+; Legacy test 121
+(list 1 2 3)
+=> (1 2 3)
+
+; Legacy test 122
+(list 'a 'b 'c)
+=> (a b c)
+
+; Legacy test 123
+(list (add 2 3) (mul 4 5))
+=> (5 20)
+
+; Legacy test 124
+(list (list 1 2) (list 3 4))
+=> ((1 2) (3 4))
+
+; Legacy test 125
+(list '() 1 2)
+=> (() 1 2)
+
+; Legacy test 126
+(car (list 10 20 30))
+=> 10
+
+; Legacy test 127
+(cdr (list 10 20 30))
+=> (20 30)
+
+; Legacy test 128
+(set list-test-value 50)
+=> 50
+
+; Legacy test 129
+(list list-test-value 100)
+=> (50 100)
+
+; Legacy test 130
+(def make-pair (a b) (list a b))
+=> (function (a b) (list a b))
+
+; Legacy test 131
+(make-pair 7 8)
+=> (7 8)
+
+; Legacy test 132
+(list (list) (list))
+=> (() ())
+
+; Legacy test 133
+(list 1 2 3) ; list with comment
+=> (1 2 3)
+
+; Legacy test 134
+(print 42)
+=> 42
+
+; Legacy test 135
+(print 'hello)
+=> hello
+
+; Legacy test 136
+(print '(a b c))
+=> (a b c)
+
+; Legacy test 137
+(print '())
+=> ()
+
+; Legacy test 138
+(print (add 3 5))
+=> 8
+
+; Legacy test 139
+(print (list 1 2 3))
+=> (1 2 3)
+
+; Legacy test 140
+(print (car '(a b c)))
+=> a
+
+; Legacy test 141
+(print (cdr '(a b c)))
+=> (b c)
+
+; Legacy test 142
+(set print-test-value 100)
+=> 100
+
+; Legacy test 143
+(print print-test-value)
+=> 100
+
+; Legacy test 144
+(add (print 5) 10)
+=> 15
+
+; Legacy test 145
+(def show-square (n) (print (mul n n)))
+=> (function (n) (print (mul n n)))
+
+; Legacy test 146
+(show-square 6)
+=> 36
+
+; Legacy test 147
+(print (print 7))
+=> 7
+
+; Legacy test 148
+(load program.lisp)
+=> 120
+
+; Legacy test 149
+loaded-number
+=> 10
+
+; Legacy test 150
+(square 8)
+=> 64
+
+; Legacy test 151
+(cube 4)
+=> 64
+
+; Legacy test 152
+(factorial 6)
+=> 720
+
+; Legacy test 153
+"hello"
+=> "hello"
+
+; Legacy test 154
+"Hello world!"
+=> "Hello world!"
+
+; Legacy test 155
+""
+=> ""
+
+; Legacy test 156
+"123"
+=> "123"
+
+; Legacy test 157
+"(a b c)"
+=> "(a b c)"
+
+; Legacy test 158
+"hello; world"
+=> "hello; world"
+
+; Legacy test 159
+(set string-test "Rust is awesome")
+=> "Rust is awesome"
+
+; Legacy test 160
+string-test
+=> "Rust is awesome"
+
+; Legacy test 161
+(list "hello" "world")
+=> ("hello" "world")
+
+; Legacy test 162
+(cons 'a "hello")
+=> (a . "hello")
+
+; Legacy test 163
+(list? "hello")
+=> ()
+
+; Legacy test 164
+(list? (list "hello" "world"))
+=> T
+
+; Legacy test 165
+(list? (cons 'a "hello"))
+=> ()
+
+; Legacy test 166
+"Hello\nWorld"
+=> "Hello\nWorld"
+
+; Legacy test 167
+"Hello\tWorld"
+=> "Hello\tWorld"
+
+; Legacy test 168
+"He said \"hello\""
+=> "He said \"hello\""
+
+; Legacy test 169
+"C:\\Users\\Documents"
+=> "C:\\Users\\Documents"
+
+; Legacy test 170
+"First\rSecond"
+=> "First\rSecond"
+
+; Legacy test 171
+"\\"
+=> "\\"
+
+; Legacy test 172
+"\""
+=> "\""
+
+; Legacy test 173
+"hello\\world"
+=> "hello\\world"
+
+; Legacy test 174
+"unknown\q"
+=> "unknown\\q"
+
+; Legacy test 175
+(list "a\nb" "c\td")
+=> ("a\nb" "c\td")
+
+; Legacy test 176
+(set escaped-test "Hello\nWorld")
+=> "Hello\nWorld"
+
+; Legacy test 177
+escaped-test
+=> "Hello\nWorld"
+
+; Legacy test 178
+(string? "hello")
+=> T
+
+; Legacy test 179
+(string? "")
+=> T
+
+; Legacy test 180
+(string? "123")
+=> T
+
+; Legacy test 181
+(string? 123)
+=> ()
+
+; Legacy test 182
+(string? 'hello)
+=> ()
+
+; Legacy test 183
+(string? '())
+=> ()
+
+; Legacy test 184
+(string? '(a b c))
+=> ()
+
+; Legacy test 185
+(string? (list "hello" "world"))
+=> ()
+
+; Legacy test 186
+(string? (car (list "hello" "world")))
+=> T
+
+; Legacy test 187
+(string? (cons 'a "hello"))
+=> ()
+
+; Legacy test 188
+(set string-check "Hello world")
+=> "Hello world"
+
+; Legacy test 189
+(string? string-check)
+=> T
+
+; Legacy test 190
+(string? (add 3 5))
+=> ()
+
+; Legacy test 191
+(string? "Hello\nWorld")
+=> T
+
+; Legacy test 192
+(concat "Hello " "World!")
+=> "Hello World!"
+
+; Legacy test 193
+(concat "a" "b" "c")
+=> "abc"
+
+; Legacy test 194
+(concat "hello")
+=> "hello"
+
+; Legacy test 195
+(concat)
+=> ""
+
+; Legacy test 196
+(concat "" "")
+=> ""
+
+; Legacy test 197
+(concat "" "hello")
+=> "hello"
+
+; Legacy test 198
+(concat "hello" "")
+=> "hello"
+
+; Legacy test 199
+(concat "123" "456")
+=> "123456"
+
+; Legacy test 200
+(concat "Hello\n" "World")
+=> "Hello\nWorld"
+
+; Legacy test 201
+(concat "a" (concat "b" "c"))
+=> "abc"
+
+; Legacy test 202
+(set concat-first "Hello")
+=> "Hello"
+
+; Legacy test 203
+(set concat-second "World")
+=> "World"
+
+; Legacy test 204
+(concat concat-first " " concat-second)
+=> "Hello World"
+
+; Legacy test 205
+(string? (concat "a" "b"))
+=> T
+
+; Legacy test 206
+(concat (car (list "a" "b")) "c")
+=> "ac"
+
+; Legacy test 207
+(length "hello")
+=> 5
+
+; Legacy test 208
+(length "")
+=> 0
+
+; Legacy test 209
+(length "a")
+=> 1
+
+; Legacy test 210
+(length "Hello world!")
+=> 12
+
+; Legacy test 211
+(length "12345")
+=> 5
+
+; Legacy test 212
+(length "a b c")
+=> 5
+
+; Legacy test 213
+(length "Hello\nWorld")
+=> 11
+
+; Legacy test 214
+(length "\t")
+=> 1
+
+; Legacy test 215
+(length "\"")
+=> 1
+
+; Legacy test 216
+(length "\\")
+=> 1
+
+; Legacy test 217
+(length "café")
+=> 4
+
+; Legacy test 218
+(length "你好")
+=> 2
+
+; Legacy test 219
+(length "😀")
+=> 1
+
+; Legacy test 220
+(length (concat "abc" "def"))
+=> 6
+
+; Legacy test 221
+(set length-test "Rust")
+=> "Rust"
+
+; Legacy test 222
+(length length-test)
+=> 4
+
+; Legacy test 223
+(add (length "abc") (length "de"))
+=> 5
+
+; Legacy test 224
+(length (car (list "hello" "world")))
+=> 5
+
+; Legacy test 225
+(substring "hello" 0 3)
+=> "hel"
+
+; Legacy test 226
+(substring "hello" 1 4)
+=> "ell"
+
+; Legacy test 227
+(substring "hello" 0 5)
+=> "hello"
+
+; Legacy test 228
+(substring "hello" 4 5)
+=> "o"
+
+; Legacy test 229
+(substring "hello" 2 2)
+=> ""
+
+; Legacy test 230
+(substring "hello" 5 5)
+=> ""
+
+; Legacy test 231
+(substring "" 0 0)
+=> ""
+
+; Legacy test 232
+(substring "Hello world" 6 11)
+=> "world"
+
+; Legacy test 233
+(substring "café" 3 4)
+=> "é"
+
+; Legacy test 234
+(substring "你好世界" 1 3)
+=> "好世"
+
+; Legacy test 235
+(substring "a😀b" 1 2)
+=> "😀"
+
+; Legacy test 236
+(substring "a\nb" 1 2)
+=> "\n"
+
+; Legacy test 237
+(substring (concat "abc" "def") 2 5)
+=> "cde"
+
+; Legacy test 238
+(set substring-test "abcdef")
+=> "abcdef"
+
+; Legacy test 239
+(substring substring-test 1 4)
+=> "bcd"
+
+; Legacy test 240
+(substring "hello" (add 0 1) (sub 5 1))
+=> "ell"
+
+; Legacy test 241
+(length (substring "hello" 1 4))
+=> 3
+
+; Legacy test 242
+(string? (substring "hello" 0 2))
+=> T
+
+; Legacy test 243
+(eq? "hello" "hello")
+=> T
+
+; Legacy test 244
+(eq? "hello" "world")
+=> ()
+
+; Legacy test 245
+(eq? "hello" 'hello)
+=> ()
+
+; Legacy test 246
+(eq? 'hello "hello")
+=> ()
+
+; Legacy test 247
+(eq? "" "")
+=> T
+
+; Legacy test 248
+(eq? "" "hello")
+=> ()
+
+; Legacy test 249
+(eq? "123" 123)
+=> ()
+
+; Legacy test 250
+(eq? "Hello" "hello")
+=> ()
+
+; Legacy test 251
+(eq? "café" "café")
+=> T
+
+; Legacy test 252
+(eq? "Hello\nWorld" "Hello\nWorld")
+=> T
+
+; Legacy test 253
+(eq? (concat "ab" "cd") "abcd")
+=> T
+
+; Legacy test 254
+(eq? (substring "hello" 1 4) "ell")
+=> T
+
+; Legacy test 255
+(eq? (list "a" "b") (list "a" "b"))
+=> ()
+
+; Legacy test 256
+(eq? (list "a" "b") (list "a" "c"))
+=> ()
+
+; Legacy test 257
+(set equality-test "hello")
+=> "hello"
+
+; Legacy test 258
+(eq? equality-test "hello")
+=> T
+
+; Legacy test 259
+(eq? '() '())
+=> ()
+
+; Legacy test 260
+(eq? '(a b c) '(a b c))
+=> ()
+
+; Legacy test 261
+(eq? '(a b c) '(a b d))
+=> ()
+
+; Legacy test 262
+(eq? '(a (b c)) '(a (b c)))
+=> ()
+
+; Legacy test 263
+(eq? '(a (b c)) '(a (b d)))
+=> ()
+
+; Legacy test 264
+(eq? (cons 'a "hello") (cons 'a "hello"))
+=> ()
+
+; Legacy test 265
+(eq? (cons 'a "hello") (cons 'a "world"))
+=> ()
+
+; Legacy test 266
+(eq? (list "hello") (list 'hello))
+=> ()
+
+; Legacy test 267
+(eq? "" '())
+=> ()
+
+; Legacy test 268
+(equal? 'a 'a)
+=> T
+
+; Legacy test 269
+(equal? 'a 'b)
+=> ()
+
+; Legacy test 270
+(equal? () ())
+=> T
+
+; Legacy test 271
+(equal? '(a) '(a))
+=> T
+
+; Legacy test 272
+(equal? '(a b c) '(a b c))
+=> T
+
+; Legacy test 273
+(equal? '(a b c) '(a b d))
+=> ()
+
+; Legacy test 274
+(equal? '(a b) '(a b c))
+=> ()
+
+; Legacy test 275
+(equal? '(a (b c)) '(a (b c)))
+=> T
+
+; Legacy test 276
+(equal? '(a (b c)) '(a (b d)))
+=> ()
+
+; Legacy test 277
+(equal? "hello" "hello")
+=> T
+
+; Legacy test 278
+(equal? "hello" "world")
+=> ()
+
+; Legacy test 279
+(equal? "hello" 'hello)
+=> ()
+
+; Legacy test 280
+(equal? "" "")
+=> T
+
+; Legacy test 281
+(equal? "" ())
+=> ()
+
+; Legacy test 282
+(equal? (list "a" "b") (list "a" "b"))
+=> T
+
+; Legacy test 283
+(equal? (list "a" "b") (list "a" "c"))
+=> ()
+
+; Legacy test 284
+(equal? (cons 'a "hello") (cons 'a "hello"))
+=> T
+
+; Legacy test 285
+(equal? (cons 'a "hello") (cons 'a "world"))
+=> ()
+
+; Legacy test 286
+(equal? (add 2 3) 5)
+=> T
+
+; Legacy test 287
+(set structural-test '(a b c))
+=> (a b c)
+
+; Legacy test 288
+(equal? structural-test '(a b c))
+=> T
+
+; Legacy test 289
+(eq? structural-test '(a b c))
+=> ()
+
+; Legacy test 290
+(eq? () ())
+=> ()
+
+; Legacy test 291
+(equal? () ())
+=> T
+
+; Legacy test 292
+(load "program.lisp")
+=> 120
+
+; Legacy test 293
+(load "string program.lisp")
+=> "Hello, Rust!"
+
+; Legacy test 294
+loaded-greeting
+=> "Hello world!"
+
+; Legacy test 295
+(greet "Lisp")
+=> "Hello, Lisp!"
+
+; Legacy test 296
+(greet "World")
+=> "Hello, World!"
+
+; Legacy test 297
+(first-three "abcdef")
+=> "abc"
+
+; Legacy test 298
+(length loaded-greeting)
+=> 12
+
+; Legacy test 299
+(string? loaded-greeting)
+=> T
+
+; Legacy test 300
+(set filename-test "string program.lisp")
+=> "string program.lisp"
+
+; Legacy test 301
+(load filename-test)
+=> "Hello, Rust!"
+
+; Legacy test 302
+(load (concat "string" " program.lisp"))
+=> "Hello, Rust!"
+
+; Legacy test 303
+(load program.lisp)
+=> 120
+
+; Legacy test 304
+(let ((a 10)) a)
+=> 10
+
+; Legacy test 305
+(let ((a 10) (b 20)) (add a b))
+=> 30
+
+; Legacy test 306
+(let ((a 3) (b 4)) (mul a b))
+=> 12
+
+; Legacy test 307
+(let () 42)
+=> 42
+
+; Legacy test 308
+(let ((a (add 2 3))) a)
+=> 5
+
+; Legacy test 309
+(let ((a "Hello") (b "World")) (concat a " " b))
+=> "Hello World"
+
+; Legacy test 310
+(let ((a '(1 2 3))) (car a))
+=> 1
+
+; Legacy test 311
+(let ((a 10)) (list a a a))
+=> (10 10 10)
+
+; Legacy test 312
+(let ((let-temp 99)) let-temp)
+=> 99
+
+; Legacy test 313
+let-temp
+=> let-temp
+
+; Legacy test 314
+(set let-global 100)
+=> 100
+
+; Legacy test 315
+(let ((let-global 20)) let-global)
+=> 20
+
+; Legacy test 316
+let-global
+=> 100
+
+; Legacy test 317
+(let ((a 10)) (let ((b 20)) (add a b)))
+=> 30
+
+; Legacy test 318
+(let ((a 10)) (let ((a 20)) a))
+=> 20
+
+; Legacy test 319
+(let ((a 10)) (add (let ((a 20)) a) a))
+=> 30
+
+; Legacy test 320
+(set let-outer 100)
+=> 100
+
+; Legacy test 321
+(let ((let-outer 10) (b let-outer)) b)
+=> 100
+
+; Legacy test 322
+(let ((let-outer 10) (b let-outer)) (add let-outer b))
+=> 110
+
+; Legacy test 323
+let-outer
+=> 100
+
+; Legacy test 324
+(def let-square (n) (let ((result (mul n n))) result))
+=> (function (n) (let ((result (mul n n))) result))
+
+; Legacy test 325
+(let-square 5)
+=> 25
+
+; Legacy test 326
+(let-square 8)
+=> 64
+
+; Legacy test 327
+(def let-sum (a b) (let ((total (add a b))) total))
+=> (function (a b) (let ((total (add a b))) total))
+
+; Legacy test 328
+(let-sum 10 20)
+=> 30
+
+; Legacy test 329
+(let ((a 7)) (let-square a))
+=> 49
+
+; Legacy test 330
+(def let-shadow (n) (let ((n 100)) n))
+=> (function (n) (let ((n 100)) n))
+
+; Legacy test 331
+(let-shadow 5)
+=> 100
+
+; Legacy test 332
+(def let-restore (n) (add (let ((n 100)) n) n))
+=> (function (n) (add (let ((n 100)) n) n))
+
+; Legacy test 333
+(let-restore 5)
+=> 105
+
+; Legacy test 334
+(def let-factorial (n) (if (lt n 2) 1 (let ((previous (let-factorial (sub n 1)))) (mul n previous))))
+=> (function (n) (if (lt n 2) 1 (let ((previous (let-factorial (sub n 1)))) (mul n previous))))
+
+; Legacy test 335
+(let-factorial 0)
+=> 1
+
+; Legacy test 336
+(let-factorial 1)
+=> 1
+
+; Legacy test 337
+(let-factorial 5)
+=> 120
+
+; Legacy test 338
+(let-factorial 6)
+=> 720
+
+; Legacy test 339
+(set scope-test 100)
+=> 100
+
+; Legacy test 340
+(def read-scope () scope-test)
+=> (function () scope-test)
+
+; Legacy test 341
+(read-scope)
+=> 100
+
+; Legacy test 342
+(let ((scope-test 20)) (read-scope))
+=> 20
+
+; Legacy test 343
+(read-scope)
+=> 100
+
+; Legacy test 344
+(let ((scope-test 30)) (let ((scope-test 40)) (read-scope)))
+=> 40
+
+; Legacy test 345
+scope-test
+=> 100
+
+; Legacy test 346
+(let* () 42)
+=> 42
+
+; Legacy test 347
+(let* ((a 10)) a)
+=> 10
+
+; Legacy test 348
+(let* ((a 10) (b (add a 5))) b)
+=> 15
+
+; Legacy test 349
+(let* ((a 10) (b (add a 5)) (c (mul b 2))) c)
+=> 30
+
+; Legacy test 350
+(let* ((a 3) (b (mul a a))) b)
+=> 9
+
+; Legacy test 351
+(let* ((a 10) (a (add a 5))) a)
+=> 15
+
+; Legacy test 352
+(let* ((a "Hello") (b (concat a " World"))) b)
+=> "Hello World"
+
+; Legacy test 353
+(let* ((a '(1 2 3)) (b (car a))) b)
+=> 1
+
+; Legacy test 354
+(let* ((a 10) (b 20)) (add a b))
+=> 30
+
+; Legacy test 355
+(let* ((a 10)) (let* ((b (add a 5))) b))
+=> 15
+
+; Legacy test 356
+(let* ((a 10)) (let ((b (add a 5))) b))
+=> 15
+
+; Legacy test 357
+(let ((a 10)) (let* ((b (add a 5))) b))
+=> 15
+
+; Legacy test 358
+(set sequential-global 100)
+=> 100
+
+; Legacy test 359
+(let* ((sequential-global 10) (b sequential-global)) b)
+=> 10
+
+; Legacy test 360
+sequential-global
+=> 100
+
+; Legacy test 361
+(let* ((sequential-temp 50)) sequential-temp)
+=> 50
+
+; Legacy test 362
+sequential-temp
+=> sequential-temp
+
+; Legacy test 363
+(def sequential-square (n) (let* ((a n) (b (mul a a))) b))
+=> (function (n) (let* ((a n) (b (mul a a))) b))
+
+; Legacy test 364
+(sequential-square 7)
+=> 49
+
+; Legacy test 365
+(sequential-square 10)
+=> 100
+
+; Legacy test 366
+(lambda (x) (mul x x))
+=> (function (x) (mul x x))
+
+; Legacy test 367
+(lambda (a b) (add a b))
+=> (function (a b) (add a b))
+
+; Legacy test 368
+(lambda () 42)
+=> (function () 42)
+
+; Legacy test 369
+(lambda (x) x)
+=> (function (x) x)
+
+; Legacy test 370
+(set lambda-square (lambda (x) (mul x x)))
+=> (function (x) (mul x x))
+
+; Legacy test 371
+(lambda-square 5)
+=> 25
+
+; Legacy test 372
+(lambda-square 8)
+=> 64
+
+; Legacy test 373
+(set lambda-add (lambda (a b) (add a b)))
+=> (function (a b) (add a b))
+
+; Legacy test 374
+(lambda-add 10 20)
+=> 30
+
+; Legacy test 375
+(set lambda-constant (lambda () 42))
+=> (function () 42)
+
+; Legacy test 376
+(lambda-constant)
+=> 42
+
+; Legacy test 377
+(set lambda-greet (lambda (name) (concat "Hello, " name)))
+=> (function (name) (concat "Hello, " name))
+
+; Legacy test 378
+(lambda-greet "Rust")
+=> "Hello, Rust"
+
+; Legacy test 379
+(set lambda-identity (lambda (x) x))
+=> (function (x) x)
+
+; Legacy test 380
+(lambda-identity "hello")
+=> "hello"
+
+; Legacy test 381
+(lambda-identity '(a b c))
+=> (a b c)
+
+; Legacy test 382
+((lambda (x) x) 10)
+=> 10
+
+; Legacy test 383
+((lambda (x) (mul x x)) 5)
+=> 25
+
+; Legacy test 384
+((lambda (a b) (add a b)) 10 20)
+=> 30
+
+; Legacy test 385
+((lambda () 42))
+=> 42
+
+; Legacy test 386
+((lambda (x) (add x 1)) 99)
+=> 100
+
+; Legacy test 387
+((lambda (x) x) "hello")
+=> "hello"
+
+; Legacy test 388
+((lambda (x) (car x)) '(1 2 3))
+=> 1
+
+; Legacy test 389
+((lambda (x) (list x x x)) 7)
+=> (7 7 7)
+
+; Legacy test 390
+((lambda (x) (mul x x)) (add 2 3))
+=> 25
+
+; Legacy test 391
+((lambda (x) (let ((y 10)) (add x y))) 5)
+=> 15
+
+; Legacy test 392
+((lambda (x) ((lambda (y) (add x y)) 20)) 10)
+=> 30
+
+; Legacy test 393
+(let ((a 10)) ((lambda (b) (add a b)) 20))
+=> 30
+
+; Legacy test 394
+((function (x) (mul x x)) 6)
+=> 36
+
+; Legacy test 395
+((if T (lambda (x) (add x 1)) (lambda (x) (sub x 1))) 10)
+=> 11
+
+; Legacy test 396
+((if () (lambda (x) (add x 1)) (lambda (x) (sub x 1))) 10)
+=> 9
+
+; Legacy test 397
+(def apply-once (f x) (f x))
+=> (function (f x) (f x))
+
+; Legacy test 398
+(apply-once (lambda (x) (mul x x)) 5)
+=> 25
+
+; Legacy test 399
+(apply-once (lambda (x) (add x 10)) 20)
+=> 30
+
+; Legacy test 400
+(def apply-twice (f x) (f (f x)))
+=> (function (f x) (f (f x)))
+
+; Legacy test 401
+(apply-twice (lambda (x) (add x 1)) 10)
+=> 12
+
+; Legacy test 402
+(apply-twice (lambda (x) (mul x 2)) 5)
+=> 20
+
+; Legacy test 403
+(apply-twice (lambda (x) (mul x x)) 2)
+=> 16
+
+; Legacy test 404
+(def apply-three (f x) (f (f (f x))))
+=> (function (f x) (f (f (f x))))
+
+; Legacy test 405
+(apply-three (lambda (x) (add x 1)) 0)
+=> 3
+
+; Legacy test 406
+(apply-three (lambda (x) (mul x 2)) 3)
+=> 24
+
+; Legacy test 407
+(def apply-binary (f a b) (f a b))
+=> (function (f a b) (f a b))
+
+; Legacy test 408
+(apply-binary (lambda (x y) (add x y)) 10 20)
+=> 30
+
+; Legacy test 409
+(apply-binary (lambda (x y) (mul x y)) 6 7)
+=> 42
+
+; Legacy test 410
+(apply-once (lambda (x) (length x)) "hello")
+=> 5
+
+; Legacy test 411
+(apply-once (lambda (x) (car x)) '(a b c))
+=> a
+
+; Legacy test 412
+(def get-square () (lambda (x) (mul x x)))
+=> (function () (lambda (x) (mul x x)))
+
+; Legacy test 413
+(get-square)
+=> (function (x) (mul x x))
+
+; Legacy test 414
+((get-square) 5)
+=> 25
+
+; Legacy test 415
+((get-square) 9)
+=> 81
+
+; Legacy test 416
+(set returned-square (get-square))
+=> (function (x) (mul x x))
+
+; Legacy test 417
+(returned-square 7)
+=> 49
+
+; Legacy test 418
+(def get-increment () (lambda (x) (add x 1)))
+=> (function () (lambda (x) (add x 1)))
+
+; Legacy test 419
+((get-increment) 10)
+=> 11
+
+; Legacy test 420
+(apply-twice (get-increment) 10)
+=> 12
+
+; Legacy test 421
+(def choose-function (flag) (if flag (lambda (x) (add x 1)) (lambda (x) (sub x 1))))
+=> (function (flag) (if flag (lambda (x) (add x 1)) (lambda (x) (sub x 1))))
+
+; Legacy test 422
+((choose-function T) 10)
+=> 11
+
+; Legacy test 423
+((choose-function ()) 10)
+=> 9
+
+; Legacy test 424
+(let ((f (lambda (x) (mul x x)))) (f 6))
+=> 36
+
+; Legacy test 425
+(let ((f (lambda (x) (add x 1)))) (apply-twice f 10))
+=> 12
+
+; Legacy test 426
+(set function-list (list (lambda (x) (add x 1)) (lambda (x) (mul x 2))))
+=> ((function (x) (add x 1)) (function (x) (mul x 2)))
+
+; Legacy test 427
+((car function-list) 10)
+=> 11
+
+; Legacy test 428
+((car (cdr function-list)) 10)
+=> 20
+
+; Legacy test 429
+(let* ((f (lambda (x) (mul x x))) (result (f 8))) result)
+=> 64
+
+; Legacy test 430
+(def make-adder (x) (lambda (y) (add x y)))
+=> (function (x) (lambda (y) (add x y)))
+
+; Legacy test 431
+(set add-five (make-adder 5))
+=> (function (y) (add x y))
+
+; Legacy test 432
+(add-five 10)
+=> 15
+
+; Legacy test 433
+(add-five 20)
+=> 25
+
+; Legacy test 434
+(set add-ten (make-adder 10))
+=> (function (y) (add x y))
+
+; Legacy test 435
+(add-ten 20)
+=> 30
+
+; Legacy test 436
+(add-five 20)
+=> 25
+
+; Legacy test 437
+(def make-multiplier (x) (lambda (y) (mul x y)))
+=> (function (x) (lambda (y) (mul x y)))
+
+; Legacy test 438
+(set triple (make-multiplier 3))
+=> (function (y) (mul x y))
+
+; Legacy test 439
+(triple 7)
+=> 21
+
+; Legacy test 440
+(triple 10)
+=> 30
+
+; Legacy test 441
+((make-adder 100) 25)
+=> 125
+
+; Legacy test 442
+((make-multiplier 5) 6)
+=> 30
+
+; Legacy test 443
+(set captured-let (let ((n 42)) (lambda () n)))
+=> (function () n)
+
+; Legacy test 444
+(captured-let)
+=> 42
+
+; Legacy test 445
+(set captured-string (let ((prefix "Hello, ")) (lambda (name) (concat prefix name))))
+=> (function (name) (concat prefix name))
+
+; Legacy test 446
+(captured-string "Rust")
+=> "Hello, Rust"
+
+; Legacy test 447
+(captured-string "Lisp")
+=> "Hello, Lisp"
+
+; Legacy test 448
+(set lexical-test 100)
+=> 100
+
+; Legacy test 449
+(set lexical-reader (let ((lexical-test 20)) (lambda () lexical-test)))
+=> (function () lexical-test)
+
+; Legacy test 450
+(lexical-reader)
+=> 20
+
+; Legacy test 451
+(let ((lexical-test 999)) (lexical-reader))
+=> 20
+
+; Legacy test 452
+lexical-test
+=> 100
+
+; Legacy test 453
+(let ((x 999)) (add-five 10))
+=> 15
+
+; Legacy test 454
+(let ((y 999)) (add-five 10))
+=> 15
+
+; Legacy test 455
+(let ((caller-value 30)) (add-five caller-value))
+=> 35
+
+; Legacy test 456
+(set global-reader (lambda () lexical-test))
+=> (function () lexical-test)
+
+; Legacy test 457
+(global-reader)
+=> 100
+
+; Legacy test 458
+(let ((lexical-test 500)) (global-reader))
+=> 100
+
+; Legacy test 459
+(set lexical-test 200)
+=> 200
+
+; Legacy test 460
+(global-reader)
+=> 200
+
+; Legacy test 461
+(def make-nested (a) (lambda (b) (lambda (c) (add a (add b c)))))
+=> (function (a) (lambda (b) (lambda (c) (add a (add b c)))))
+
+; Legacy test 462
+(((make-nested 10) 20) 30)
+=> 60
+
+; Legacy test 463
+(set nested-first (make-nested 5))
+=> (function (b) (lambda (c) (add a (add b c))))
+
+; Legacy test 464
+(set nested-second (nested-first 10))
+=> (function (c) (add a (add b c)))
+
+; Legacy test 465
+(nested-second 15)
+=> 30
+
+; Legacy test 466
+(nested-second 25)
+=> 40
+
+; Legacy test 467
+(set nested-third (nested-first 100))
+=> (function (c) (add a (add b c)))
+
+; Legacy test 468
+(nested-third 20)
+=> 125
+
+; Legacy test 469
+(nested-second 15)
+=> 30
+
+; Legacy test 470
+(set nested-shadow (let ((a 10)) (lambda (a) (lambda () a))))
+=> (function (a) (lambda () a))
+
+; Legacy test 471
+((nested-shadow 50))
+=> 50
+
+; Legacy test 472
+(set lambda-factorial (lambda (n) (if (lt n 2) 1 (mul n (lambda-factorial (sub n 1))))))
+=> (function (n) (if (lt n 2) 1 (mul n (lambda-factorial (sub n 1)))))
+
+; Legacy test 473
+(lambda-factorial 0)
+=> 1
+
+; Legacy test 474
+(lambda-factorial 1)
+=> 1
+
+; Legacy test 475
+(lambda-factorial 5)
+=> 120
+
+; Legacy test 476
+(lambda-factorial 6)
+=> 720
+
+; Legacy test 477
+(set lambda-fibonacci (lambda (n) (if (lt n 2) n (add (lambda-fibonacci (sub n 1)) (lambda-fibonacci (sub n 2))))))
+=> (function (n) (if (lt n 2) n (add (lambda-fibonacci (sub n 1)) (lambda-fibonacci (sub n 2)))))
+
+; Legacy test 478
+(lambda-fibonacci 0)
+=> 0
+
+; Legacy test 479
+(lambda-fibonacci 1)
+=> 1
+
+; Legacy test 480
+(lambda-fibonacci 6)
+=> 8
+
+; Legacy test 481
+(lambda-fibonacci 10)
+=> 55
+
+; Legacy test 482
+(def compose (f g) (lambda (x) (f (g x))))
+=> (function (f g) (lambda (x) (f (g x))))
+
+; Legacy test 483
+(set double-increment (compose (lambda (x) (mul x 2)) (lambda (x) (add x 1))))
+=> (function (x) (f (g x)))
+
+; Legacy test 484
+(double-increment 5)
+=> 12
+
+; Legacy test 485
+(double-increment 10)
+=> 22
+
+; Legacy test 486
+(set increment-double (compose (lambda (x) (add x 1)) (lambda (x) (mul x 2))))
+=> (function (x) (f (g x)))
+
+; Legacy test 487
+(increment-double 5)
+=> 11
+
+; Legacy test 488
+(increment-double 10)
+=> 21
+
+; Legacy test 489
+(def make-repeater (f) (lambda (x) (f (f x))))
+=> (function (f) (lambda (x) (f (f x))))
+
+; Legacy test 490
+(set repeat-increment (make-repeater (lambda (x) (add x 1))))
+=> (function (x) (f (f x)))
+
+; Legacy test 491
+(repeat-increment 10)
+=> 12
+
+; Legacy test 492
+(set repeat-square (make-repeater (lambda (x) (mul x x))))
+=> (function (x) (f (f x)))
+
+; Legacy test 493
+(repeat-square 3)
+=> 81
+
+; Legacy test 494
+(map (lambda (x) x) '(1 2 3))
+=> (1 2 3)
+
+; Legacy test 495
+(map (lambda (x) (mul x x)) '(1 2 3 4 5))
+=> (1 4 9 16 25)
+
+; Legacy test 496
+(map (lambda (x) (add x 1)) '(1 2 3))
+=> (2 3 4)
+
+; Legacy test 497
+(map (lambda (x) (mul x 2)) '(5 10 15))
+=> (10 20 30)
+
+; Legacy test 498
+(map (lambda (x) (sub x 1)) '(1 2 3))
+=> (0 1 2)
+
+; Legacy test 499
+(map (lambda (x) x) ())
+=> ()
+
+; Legacy test 500
+(map (lambda (x) (mul x x)) '(5))
+=> (25)
+
+; Legacy test 501
+(map (lambda (x) 42) '(1 2 3))
+=> (42 42 42)
+
+; Legacy test 502
+(map (lambda (x) (length x)) '("a" "ab" "abc"))
+=> (1 2 3)
+
+; Legacy test 503
+(map (lambda (x) (concat x "!")) '("Hello" "World"))
+=> ("Hello!" "World!")
+
+; Legacy test 504
+(map (lambda (x) (car x)) '((a b) (c d) (e f)))
+=> (a c e)
+
+; Legacy test 505
+(map (lambda (x) (cdr x)) '((a b) (c d)))
+=> ((b) (d))
+
+; Legacy test 506
+(map (lambda (x) (list x x)) '(1 2 3))
+=> ((1 1) (2 2) (3 3))
+
+; Legacy test 507
+(map (lambda (x) x) '((a b) (c d)))
+=> ((a b) (c d))
+
+; Legacy test 508
+(def map-square (x) (mul x x))
+=> (function (x) (mul x x))
+
+; Legacy test 509
+(map map-square '(2 4 6))
+=> (4 16 36)
+
+; Legacy test 510
+(set map-double (lambda (x) (mul x 2)))
+=> (function (x) (mul x 2))
+
+; Legacy test 511
+(map map-double '(1 2 3))
+=> (2 4 6)
+
+; Legacy test 512
+(map (make-adder 5) '(1 2 3))
+=> (6 7 8)
+
+; Legacy test 513
+(map (make-multiplier 3) '(1 2 3))
+=> (3 6 9)
+
+; Legacy test 514
+(let ((n 10)) (map (lambda (x) (add x n)) '(1 2 3)))
+=> (11 12 13)
+
+; Legacy test 515
+(map (lambda (x) (map (lambda (y) (mul y 2)) x)) '((1 2) (3 4)))
+=> ((2 4) (6 8))
+
+; Legacy test 516
+(map (lambda (x) (mul x x)) (list 1 2 3))
+=> (1 4 9)
+
+; Legacy test 517
+(map (lambda (x) x) '(x y z))
+=> (x y z)
+
+; Legacy test 518
+(set map-symbol-test 999)
+=> 999
+
+; Legacy test 519
+(map (lambda (x) x) '(map-symbol-test))
+=> (map-symbol-test)
+
+; Legacy test 520
+(filter (lambda (x) (lt x 4)) '(1 2 3 4 5))
+=> (1 2 3)
+
+; Legacy test 521
+(filter (lambda (x) (lt 3 x)) '(1 2 3 4 5))
+=> (4 5)
+
+; Legacy test 522
+(filter (lambda (x) (eq? (rem x 2) 0)) '(1 2 3 4 5 6))
+=> (2 4 6)
+
+; Legacy test 523
+(filter (lambda (x) (eq? (rem x 2) 1)) '(1 2 3 4 5 6))
+=> (1 3 5)
+
+; Legacy test 524
+(filter (lambda (x) T) '(1 2 3))
+=> (1 2 3)
+
+; Legacy test 525
+(filter (lambda (x) ()) '(1 2 3))
+=> ()
+
+; Legacy test 526
+(filter (lambda (x) T) ())
+=> ()
+
+; Legacy test 527
+(filter (lambda (x) (lt x 10)) '(5))
+=> (5)
+
+; Legacy test 528
+(filter (lambda (x) (lt x 3)) '(5))
+=> ()
+
+; Legacy test 529
+(filter (lambda (x) (eq? x 2)) '(1 2 3 2 4))
+=> (2 2)
+
+; Legacy test 530
+(filter (lambda (x) (lt x 4)) '(5 3 1 4 2))
+=> (3 1 2)
+
+; Legacy test 531
+(filter (lambda (x) (string? x)) '(1 "hello" 2 "world"))
+=> ("hello" "world")
+
+; Legacy test 532
+(filter (lambda (x) (list? x)) '(a (b c) d (e f)))
+=> ((b c) (e f))
+
+; Legacy test 533
+(filter (lambda (x) (nil? x)) '(1 () 2 ()))
+=> (() ())
+
+; Legacy test 534
+(filter (lambda (x) x) '(() a () b))
+=> (a b)
+
+; Legacy test 535
+(filter (lambda (x) (lt 2 (length x))) '("a" "abc" "hello" "ab"))
+=> ("abc" "hello")
+
+; Legacy test 536
+(def filter-even (x) (eq? (rem x 2) 0))
+=> (function (x) (eq? (rem x 2) 0))
+
+; Legacy test 537
+(filter filter-even '(1 2 3 4 5 6))
+=> (2 4 6)
+
+; Legacy test 538
+(set filter-positive (lambda (x) (lt 0 x)))
+=> (function (x) (lt 0 x))
+
+; Legacy test 539
+(filter filter-positive '(-2 -1 0 1 2))
+=> (1 2)
+
+; Legacy test 540
+(def make-less-than (n) (lambda (x) (lt x n)))
+=> (function (n) (lambda (x) (lt x n)))
+
+; Legacy test 541
+(filter (make-less-than 4) '(1 2 3 4 5))
+=> (1 2 3)
+
+; Legacy test 542
+(filter (make-less-than 2) '(1 2 3 4 5))
+=> (1)
+
+; Legacy test 543
+(let ((limit 3)) (filter (lambda (x) (lt x limit)) '(1 2 3 4 5)))
+=> (1 2)
+
+; Legacy test 544
+(filter (lambda (x) (eq? (car x) 'a)) '((a 1) (b 2) (a 3)))
+=> ((a 1) (a 3))
+
+; Legacy test 545
+(set filter-symbol-test 999)
+=> 999
+
+; Legacy test 546
+(filter (lambda (x) (eq? x 'filter-symbol-test)) '(filter-symbol-test other))
+=> (filter-symbol-test)
+
+; Legacy test 547
+(filter (lambda (x) (lt x 4)) (list 1 2 3 4 5))
+=> (1 2 3)
+
+; Legacy test 548
+(map (lambda (x) (mul x x)) (filter filter-even '(1 2 3 4 5 6)))
+=> (4 16 36)
+
+; Legacy test 549
+(filter (lambda (x) (lt x 10)) (map (lambda (x) (mul x x)) '(1 2 3 4 5)))
+=> (1 4 9)
+
+; Legacy test 550
+(filter (lambda (x) (lt 2 x)) (filter filter-even '(1 2 3 4 5 6)))
+=> (4 6)
+
+; Legacy test 551
+(map (lambda (x) (add x 10)) (filter (lambda (x) ()) '(1 2 3)))
+=> ()
+
+; Legacy test 552
+(reduce (lambda (a b) (add a b)) 0 '(1 2 3 4 5))
+=> 15
+
+; Legacy test 553
+(reduce (lambda (a b) (mul a b)) 1 '(1 2 3 4 5))
+=> 120
+
+; Legacy test 554
+(reduce (lambda (a b) (add a b)) 10 '(1 2 3))
+=> 16
+
+; Legacy test 555
+(reduce (lambda (a b) (add a b)) 0 ())
+=> 0
+
+; Legacy test 556
+(reduce (lambda (a b) (mul a b)) 1 ())
+=> 1
+
+; Legacy test 557
+(reduce (lambda (a b) (add a b)) 100 ())
+=> 100
+
+; Legacy test 558
+(reduce (lambda (a b) (add a b)) 0 '(5))
+=> 5
+
+; Legacy test 559
+(reduce (lambda (a b) (sub a b)) 10 '(1 2 3))
+=> 4
+
+; Legacy test 560
+(reduce (lambda (a b) (div a b)) 100 '(2 5))
+=> 10
+
+; Legacy test 561
+(reduce (lambda (a b) (if (lt a b) b a)) 0 '(3 7 2 9 4))
+=> 9
+
+; Legacy test 562
+(reduce (lambda (a b) (if (lt a b) a b)) 100 '(3 7 2 9 4))
+=> 2
+
+; Legacy test 563
+(reduce (lambda (a b) (add a 1)) 0 '(a b c d))
+=> 4
+
+; Legacy test 564
+(reduce (lambda (a b) b) 0 '(1 2 3))
+=> 3
+
+; Legacy test 565
+(reduce (lambda (a b) a) 42 '(1 2 3))
+=> 42
+
+; Legacy test 566
+(reduce (lambda (a b) (concat a b)) "" '("Hello" " " "World"))
+=> "Hello World"
+
+; Legacy test 567
+(reduce (lambda (a b) (concat a b)) "Start: " '("a" "b" "c"))
+=> "Start: abc"
+
+; Legacy test 568
+(reduce (lambda (a b) (concat a b)) "" ())
+=> ""
+
+; Legacy test 569
+(reduce (lambda (a b) (cons b a)) () '(1 2 3 4))
+=> (4 3 2 1)
+
+; Legacy test 570
+(reduce (lambda (a b) (cons b a)) () '(a b c))
+=> (c b a)
+
+; Legacy test 571
+(reduce (lambda (a b) (cons b a)) () '((a b) (c d)))
+=> ((c d) (a b))
+
+; Legacy test 572
+(reduce (lambda (a b) (add a (length b))) 0 '("a" "ab" "abc"))
+=> 6
+
+; Legacy test 573
+(reduce (lambda (a b) (add a (car b))) 0 '((1 2) (3 4) (5 6)))
+=> 9
+
+; Legacy test 574
+(set reduce-symbol-test 999)
+=> 999
+
+; Legacy test 575
+(reduce (lambda (a b) (cons b a)) () '(reduce-symbol-test))
+=> (reduce-symbol-test)
+
+; Legacy test 576
+(def reduce-add (a b) (add a b))
+=> (function (a b) (add a b))
+
+; Legacy test 577
+(reduce reduce-add 0 '(1 2 3 4 5))
+=> 15
+
+; Legacy test 578
+(set reduce-multiply (lambda (a b) (mul a b)))
+=> (function (a b) (mul a b))
+
+; Legacy test 579
+(reduce reduce-multiply 1 '(2 3 4))
+=> 24
+
+; Legacy test 580
+(def make-reducer (n) (lambda (a b) (add a (mul b n))))
+=> (function (n) (lambda (a b) (add a (mul b n))))
+
+; Legacy test 581
+(reduce (make-reducer 2) 0 '(1 2 3))
+=> 12
+
+; Legacy test 582
+(reduce (make-reducer 10) 0 '(1 2 3))
+=> 60
+
+; Legacy test 583
+(let ((n 5)) (reduce (lambda (a b) (add a (mul b n))) 0 '(1 2 3)))
+=> 30
+
+; Legacy test 584
+(reduce (lambda (a b) (add a b)) 0 (list 1 2 3))
+=> 6
+
+; Legacy test 585
+(reduce (lambda (a b) (add a b)) (add 5 5) '(1 2 3))
+=> 16
+
+; Legacy test 586
+(reduce reduce-add 0 (map map-square '(1 2 3 4 5)))
+=> 55
+
+; Legacy test 587
+(reduce reduce-add 0 (filter filter-even '(1 2 3 4 5 6)))
+=> 12
+
+; Legacy test 588
+(reduce reduce-add 0 (map map-square (filter filter-even '(1 2 3 4 5 6))))
+=> 56
+
+; Legacy test 589
+(reduce reduce-multiply 1 (map map-double '(1 2 3)))
+=> 48
+
+; Legacy test 590
+(reduce reduce-add 0 (filter (lambda (x) ()) '(1 2 3)))
+=> 0
+
+; Legacy test 591
+(reduce reduce-add 0 (map (make-adder 5) '(1 2 3)))
+=> 21
+
+; Legacy test 592
+(def make-mapper (f) (lambda (items) (map f items)))
+=> (function (f) (lambda (items) (map f items)))
+
+; Legacy test 593
+(set square-all (make-mapper (lambda (x) (mul x x))))
+=> (function (items) (map f items))
+
+; Legacy test 594
+(square-all '(1 2 3 4))
+=> (1 4 9 16)
+
+; Legacy test 595
+(set double-all (make-mapper (lambda (x) (mul x 2))))
+=> (function (items) (map f items))
+
+; Legacy test 596
+(double-all '(1 2 3))
+=> (2 4 6)
+
+; Legacy test 597
+(def make-filter (f) (lambda (items) (filter f items)))
+=> (function (f) (lambda (items) (filter f items)))
+
+; Legacy test 598
+(set keep-even (make-filter filter-even))
+=> (function (items) (filter f items))
+
+; Legacy test 599
+(keep-even '(1 2 3 4 5 6))
+=> (2 4 6)
+
+; Legacy test 600
+(set keep-small (make-filter (make-less-than 4)))
+=> (function (items) (filter f items))
+
+; Legacy test 601
+(keep-small '(1 2 3 4 5))
+=> (1 2 3)
+
+; Legacy test 602
+(def make-fold (f initial) (lambda (items) (reduce f initial items)))
+=> (function (f initial) (lambda (items) (reduce f initial items)))
+
+; Legacy test 603
+(set sum-all (make-fold reduce-add 0))
+=> (function (items) (reduce f initial items))
+
+; Legacy test 604
+(sum-all '(1 2 3 4 5))
+=> 15
+
+; Legacy test 605
+(set product-all (make-fold reduce-multiply 1))
+=> (function (items) (reduce f initial items))
+
+; Legacy test 606
+(product-all '(1 2 3 4 5))
+=> 120
+
+; Legacy test 607
+(sum-all ())
+=> 0
+
+; Legacy test 608
+(product-all ())
+=> 1
+
+; Legacy test 609
+(def sum-even-squares (items) (sum-all (square-all (keep-even items))))
+=> (function (items) (sum-all (square-all (keep-even items))))
+
+; Legacy test 610
+(sum-even-squares '(1 2 3 4 5 6))
+=> 56
+
+; Legacy test 611
+(sum-even-squares '(2 4 6 8))
+=> 120
+
+; Legacy test 612
+(sum-even-squares '(1 3 5))
+=> 0
+
+; Legacy test 613
+(sum-even-squares ())
+=> 0
+
+; Legacy test 614
+(def reverse-list (items) (reduce (lambda (a b) (cons b a)) () items))
+=> (function (items) (reduce (lambda (a b) (cons b a)) () items))
+
+; Legacy test 615
+(reverse-list '(1 2 3 4 5))
+=> (5 4 3 2 1)
+
+; Legacy test 616
+(reverse-list '(a b c))
+=> (c b a)
+
+; Legacy test 617
+(reverse-list ())
+=> ()
+
+; Legacy test 618
+(def count-items (items) (reduce (lambda (a b) (add a 1)) 0 items))
+=> (function (items) (reduce (lambda (a b) (add a 1)) 0 items))
+
+; Legacy test 619
+(count-items '(a b c d))
+=> 4
+
+; Legacy test 620
+(count-items '((a b) (c d)))
+=> 2
+
+; Legacy test 621
+(count-items ())
+=> 0
+
+; Legacy test 622
+(load "functional.lisp")
+=> 56
+
+; Legacy test 623
+(fp-square 9)
+=> 81
+
+; Legacy test 624
+(fp-even 4)
+=> T
+
+; Legacy test 625
+(fp-even 5)
+=> ()
+
+; Legacy test 626
+(fp-sum '(1 2 3 4 5))
+=> 15
+
+; Legacy test 627
+(fp-squares '(2 3 4))
+=> (4 9 16)
+
+; Legacy test 628
+(fp-evens '(1 2 3 4 5 6))
+=> (2 4 6)
+
+; Legacy test 629
+(fp-sum-even-squares '(2 4 6 8))
+=> 120
+
+; Legacy test 630
+(fp-sum-even-squares ())
+=> 0
+
+; Legacy test 631
+(macro (x) x)
+=> (macro (x) x)
+
+; Legacy test 632
+(macro (x) (list 'add x 1))
+=> (macro (x) (list (quote add) x 1))
+
+; Legacy test 633
+(macro (x y) (list 'add x y))
+=> (macro (x y) (list (quote add) x y))
+
+; Legacy test 634
+(macro () 42)
+=> (macro () 42)
+
+; Legacy test 635
+(macro () (list 'add 1 2))
+=> (macro () (list (quote add) 1 2))
+
+; Legacy test 636
+(macro (condition body) (list 'if condition body ()))
+=> (macro (condition body) (list (quote if) condition body ()))
+
+; Legacy test 637
+(macro (x) (list 'quote x))
+=> (macro (x) (list (quote quote) x))
+
+; Legacy test 638
+(set macro-test (macro (x) x))
+=> (macro (x) x)
+
+; Legacy test 639
+macro-test
+=> (macro (x) x)
+
+; Legacy test 640
+(set macro-increment (macro (x) (list 'add x 1)))
+=> (macro (x) (list (quote add) x 1))
+
+; Legacy test 641
+macro-increment
+=> (macro (x) (list (quote add) x 1))
+
+; Legacy test 642
+(list? (macro (x) x))
+=> T
+
+; Legacy test 643
+(atom? (macro (x) x))
+=> ()
+
+; Legacy test 644
+(nil? (macro (x) x))
+=> ()
+
+; Legacy test 645
+(car (macro (x) x))
+=> macro
+
+; Legacy test 646
+(cdr (macro (x) x))
+=> ((x) x)
+
+; Legacy test 647
+(equal? (macro (x) x) (macro (x) x))
+=> T
+
+; Legacy test 648
+(equal? (macro (x) x) (macro (y) y))
+=> ()
+
+; Legacy test 649
+(defmacro macro-identity (x) x)
+=> (macro (x) x)
+
+; Legacy test 650
+macro-identity
+=> (macro (x) x)
+
+; Legacy test 651
+(defmacro increment (x) (list 'add x 1))
+=> (macro (x) (list (quote add) x 1))
+
+; Legacy test 652
+increment
+=> (macro (x) (list (quote add) x 1))
+
+; Legacy test 653
+(defmacro decrement (x) (list 'sub x 1))
+=> (macro (x) (list (quote sub) x 1))
+
+; Legacy test 654
+decrement
+=> (macro (x) (list (quote sub) x 1))
+
+; Legacy test 655
+(defmacro macro-add (x y) (list 'add x y))
+=> (macro (x y) (list (quote add) x y))
+
+; Legacy test 656
+macro-add
+=> (macro (x y) (list (quote add) x y))
+
+; Legacy test 657
+(defmacro macro-constant () 42)
+=> (macro () 42)
+
+; Legacy test 658
+macro-constant
+=> (macro () 42)
+
+; Legacy test 659
+(defmacro macro-quote (x) (list 'quote x))
+=> (macro (x) (list (quote quote) x))
+
+; Legacy test 660
+macro-quote
+=> (macro (x) (list (quote quote) x))
+
+; Legacy test 661
+(defmacro unless (condition body) (list 'if condition () body))
+=> (macro (condition body) (list (quote if) condition () body))
+
+; Legacy test 662
+unless
+=> (macro (condition body) (list (quote if) condition () body))
+
+; Legacy test 663
+(defmacro when (condition body) (list 'if condition body ()))
+=> (macro (condition body) (list (quote if) condition body ()))
+
+; Legacy test 664
+when
+=> (macro (condition body) (list (quote if) condition body ()))
+
+; Legacy test 665
+(car increment)
+=> macro
+
+; Legacy test 666
+(cdr increment)
+=> ((x) (list (quote add) x 1))
+
+; Legacy test 667
+(list? increment)
+=> T
+
+; Legacy test 668
+(atom? increment)
+=> ()
+
+; Legacy test 669
+(nil? increment)
+=> ()
+
+; Legacy test 670
+(equal? increment (macro (x) (list 'add x 1)))
+=> T
+
+; Legacy test 671
+(equal? increment decrement)
+=> ()
+
+; Legacy test 672
+(set macro-alias increment)
+=> (macro (x) (list (quote add) x 1))
+
+; Legacy test 673
+(equal? macro-alias increment)
+=> T
+
+; Legacy test 674
+(car macro-alias)
+=> macro
+
+; Legacy test 675
+(defmacro macro-redefine (x) x)
+=> (macro (x) x)
+
+; Legacy test 676
+macro-redefine
+=> (macro (x) x)
+
+; Legacy test 677
+(defmacro macro-redefine (x) (list 'add x 10))
+=> (macro (x) (list (quote add) x 10))
+
+; Legacy test 678
+macro-redefine
+=> (macro (x) (list (quote add) x 10))
+
+; Legacy test 679
+(set macro-redefine 100)
+=> 100
+
+; Legacy test 680
+macro-redefine
+=> 100
+
+; Legacy test 681
+(defmacro macro-redefine () 42)
+=> (macro () 42)
+
+; Legacy test 682
+macro-redefine
+=> (macro () 42)
+
+; Legacy test 683
+(set macro-side-effect 0)
+=> 0
+
+; Legacy test 684
+(defmacro macro-delayed () (set macro-side-effect 100))
+=> (macro () (set macro-side-effect 100))
+
+; Legacy test 685
+macro-side-effect
+=> 0
+
+; Legacy test 686
+(defmacro macro-error () (div 1 0))
+=> (macro () (div 1 0))
+
+; Legacy test 687
+macro-error
+=> (macro () (div 1 0))
+
+; Legacy test 688
+macro-side-effect
+=> 0
+
+; Legacy test 689
+(macro-identity 42)
+=> 42
+
+; Legacy test 690
+(macro-identity (add 2 3))
+=> 5
+
+; Legacy test 691
+(macro-identity "hello")
+=> "hello"
+
+; Legacy test 692
+(macro-identity '(a b c))
+=> (a b c)
+
+; Legacy test 693
+(increment 10)
+=> 11
+
+; Legacy test 694
+(increment 0)
+=> 1
+
+; Legacy test 695
+(increment -5)
+=> -4
+
+; Legacy test 696
+(increment (mul 2 3))
+=> 7
+
+; Legacy test 697
+(increment (increment 10))
+=> 12
+
+; Legacy test 698
+(decrement 10)
+=> 9
+
+; Legacy test 699
+(decrement (add 5 5))
+=> 9
+
+; Legacy test 700
+(macro-add 10 20)
+=> 30
+
+; Legacy test 701
+(macro-add (mul 2 3) (add 4 5))
+=> 15
+
+; Legacy test 702
+(macro-constant)
+=> 42
+
+; Legacy test 703
+(macro-alias 20)
+=> 21
+
+; Legacy test 704
+((macro (x) (list 'mul x x)) 5)
+=> 25
+
+; Legacy test 705
+(macro-quote (add 2 3))
+=> (add 2 3)
+
+; Legacy test 706
+(macro-quote (mul 4 5))
+=> (mul 4 5)
+
+; Legacy test 707
+(macro-quote (div 1 0))
+=> (div 1 0)
+
+; Legacy test 708
+(macro-quote hello)
+=> hello
+
+; Legacy test 709
+(macro-quote (a b c))
+=> (a b c)
+
+; Legacy test 710
+(macro-quote "hello")
+=> "hello"
+
+; Legacy test 711
+(set macro-raw-symbol 999)
+=> 999
+
+; Legacy test 712
+(macro-quote macro-raw-symbol)
+=> macro-raw-symbol
+
+; Legacy test 713
+(defmacro macro-ignore (x) 42)
+=> (macro (x) 42)
+
+; Legacy test 714
+(macro-ignore (div 1 0))
+=> 42
+
+; Legacy test 715
+(set macro-counter 0)
+=> 0
+
+; Legacy test 716
+(macro-ignore (set macro-counter 100))
+=> 42
+
+; Legacy test 717
+macro-counter
+=> 0
+
+; Legacy test 718
+(when T 42)
+=> 42
+
+; Legacy test 719
+(when () 42)
+=> ()
+
+; Legacy test 720
+(when (lt 2 3) (add 10 20))
+=> 30
+
+; Legacy test 721
+(when (lt 3 2) (add 10 20))
+=> ()
+
+; Legacy test 722
+(unless T 42)
+=> ()
+
+; Legacy test 723
+(unless () 42)
+=> 42
+
+; Legacy test 724
+(unless (lt 2 3) (add 10 20))
+=> ()
+
+; Legacy test 725
+(unless (lt 3 2) (add 10 20))
+=> 30
+
+; Legacy test 726
+(when () (div 1 0))
+=> ()
+
+; Legacy test 727
+(unless T (div 1 0))
+=> ()
+
+; Legacy test 728
+(set macro-control-test 0)
+=> 0
+
+; Legacy test 729
+(when () (set macro-control-test 10))
+=> ()
+
+; Legacy test 730
+macro-control-test
+=> 0
+
+; Legacy test 731
+(when T (set macro-control-test 20))
+=> 20
+
+; Legacy test 732
+macro-control-test
+=> 20
+
+; Legacy test 733
+(unless T (set macro-control-test 30))
+=> ()
+
+; Legacy test 734
+macro-control-test
+=> 20
+
+; Legacy test 735
+(unless () (set macro-control-test 40))
+=> 40
+
+; Legacy test 736
+macro-control-test
+=> 40
+
+; Legacy test 737
+(let ((n 10)) (increment n))
+=> 11
+
+; Legacy test 738
+(let ((n 20)) (decrement n))
+=> 19
+
+; Legacy test 739
+(let ((a 10) (b 20)) (macro-add a b))
+=> 30
+
+; Legacy test 740
+(let ((x 50)) (increment x))
+=> 51
+
+; Legacy test 741
+(let ((x 50)) (macro-identity x))
+=> 50
+
+; Legacy test 742
+(let ((x 50)) (macro-quote x))
+=> x
+
+; Legacy test 743
+(def macro-function-test (n) (increment n))
+=> (function (n) (increment n))
+
+; Legacy test 744
+(macro-function-test 99)
+=> 100
+
+; Legacy test 745
+((lambda (n) (increment n)) 20)
+=> 21
+
+; Legacy test 746
+(map (lambda (n) (increment n)) '(1 2 3))
+=> (2 3 4)
+
+; Legacy test 747
+(filter (lambda (n) (when (lt n 3) T)) '(1 2 3 4))
+=> (1 2)
+
+; Legacy test 748
+(reduce (lambda (a b) (macro-add a b)) 0 '(1 2 3))
+=> 6
+
+; Legacy test 749
+(macroexpand '(increment 10))
+=> (add 10 1)
+
+; Legacy test 750
+(macroexpand '(increment (mul 2 3)))
+=> (add (mul 2 3) 1)
+
+; Legacy test 751
+(macroexpand '(decrement 10))
+=> (sub 10 1)
+
+; Legacy test 752
+(macroexpand '(macro-add 10 20))
+=> (add 10 20)
+
+; Legacy test 753
+(macroexpand '(macro-add (mul 2 3) (add 4 5)))
+=> (add (mul 2 3) (add 4 5))
+
+; Legacy test 754
+(macroexpand '(macro-identity 42))
+=> 42
+
+; Legacy test 755
+(macroexpand '(macro-identity (add 2 3)))
+=> (add 2 3)
+
+; Legacy test 756
+(macroexpand '(macro-constant))
+=> 42
+
+; Legacy test 757
+(macroexpand '(macro-quote (add 2 3)))
+=> (quote (add 2 3))
+
+; Legacy test 758
+(macroexpand '(macro-quote hello))
+=> (quote hello)
+
+; Legacy test 759
+(macroexpand '(macro-ignore (div 1 0)))
+=> 42
+
+; Legacy test 760
+(macroexpand '(macro-alias 20))
+=> (add 20 1)
+
+; Legacy test 761
+(macroexpand '(when T 42))
+=> (if T 42 ())
+
+; Legacy test 762
+(macroexpand '(when () 42))
+=> (if () 42 ())
+
+; Legacy test 763
+(macroexpand '(unless T 42))
+=> (if T () 42)
+
+; Legacy test 764
+(macroexpand '(unless () 42))
+=> (if () () 42)
+
+; Legacy test 765
+(macroexpand '(when (lt 2 3) (add 10 20)))
+=> (if (lt 2 3) (add 10 20) ())
+
+; Legacy test 766
+(macroexpand '(unless (lt 2 3) (add 10 20)))
+=> (if (lt 2 3) () (add 10 20))
+
+; Legacy test 767
+(macroexpand '(when () (div 1 0)))
+=> (if () (div 1 0) ())
+
+; Legacy test 768
+(macroexpand '(unless T (div 1 0)))
+=> (if T () (div 1 0))
+
+; Legacy test 769
+(macroexpand 42)
+=> 42
+
+; Legacy test 770
+(macroexpand "hello")
+=> "hello"
+
+; Legacy test 771
+(macroexpand ())
+=> ()
+
+; Legacy test 772
+(macroexpand 'hello)
+=> hello
+
+; Legacy test 773
+(macroexpand '(add 2 3))
+=> (add 2 3)
+
+; Legacy test 774
+(macroexpand '(mul 4 5))
+=> (mul 4 5)
+
+; Legacy test 775
+(macroexpand '(unknown-function 1 2))
+=> (unknown-function 1 2)
+
+; Legacy test 776
+(macroexpand '(quote (a b c)))
+=> (quote (a b c))
+
+; Legacy test 777
+(macroexpand '(map-square 5))
+=> (map-square 5)
+
+; Legacy test 778
+(macroexpand '(if T 10 20))
+=> (if T 10 20)
+
+; Legacy test 779
+(set macroexpand-counter 0)
+=> 0
+
+; Legacy test 780
+(macroexpand '(when T (set macroexpand-counter 100)))
+=> (if T (set macroexpand-counter 100) ())
+
+; Legacy test 781
+macroexpand-counter
+=> 0
+
+; Legacy test 782
+(macroexpand '(unless () (set macroexpand-counter 200)))
+=> (if () () (set macroexpand-counter 200))
+
+; Legacy test 783
+macroexpand-counter
+=> 0
+
+; Legacy test 784
+(macroexpand '(increment (div 1 0)))
+=> (add (div 1 0) 1)
+
+; Legacy test 785
+(macroexpand '(macro-identity (div 1 0)))
+=> (div 1 0)
+
+; Legacy test 786
+(eval (macroexpand '(when T (set macroexpand-counter 300))))
+=> 300
+
+; Legacy test 787
+macroexpand-counter
+=> 300
+
+; Legacy test 788
+(eval (macroexpand '(increment 10)))
+=> 11
+
+; Legacy test 789
+(macroexpand '(increment (increment 10)))
+=> (add (increment 10) 1)
+
+; Legacy test 790
+(defmacro macro-outer (x) (list 'increment x))
+=> (macro (x) (list (quote increment) x))
+
+; Legacy test 791
+(macroexpand '(macro-outer 10))
+=> (increment 10)
+
+; Legacy test 792
+(macroexpand (macroexpand '(macro-outer 10)))
+=> (add 10 1)
+
+; Legacy test 793
+(macro-outer 10)
+=> 11
+
+; Legacy test 794
+(defmacro macro-twice (x) (list 'add x x))
+=> (macro (x) (list (quote add) x x))
+
+; Legacy test 795
+(macroexpand '(macro-twice (increment 5)))
+=> (add (increment 5) (increment 5))
+
+; Legacy test 796
+(macro-twice (increment 5))
+=> 12
+
+; Legacy test 797
+(macroexpand (list 'increment 10))
+=> (add 10 1)
+
+; Legacy test 798
+(macroexpand (list 'decrement 20))
+=> (sub 20 1)
+
+; Legacy test 799
+(macroexpand (list 'macro-add 10 20))
+=> (add 10 20)
+
+; Legacy test 800
+(set macroexpand-expression '(increment 99))
+=> (increment 99)
+
+; Legacy test 801
+(macroexpand macroexpand-expression)
+=> (add 99 1)
+
+; Legacy test 802
+(eval (macroexpand macroexpand-expression))
+=> 100
+
+; Legacy test 803
+(let ((n 10)) (macroexpand (list 'increment n)))
+=> (add 10 1)
+
+; Legacy test 804
+(let ((n 10)) (macroexpand '(increment n)))
+=> (add n 1)
+
+; Legacy test 805
+(defmacro incf (variable) (list 'set variable (list 'add variable 1)))
+=> (macro (variable) (list (quote set) variable (list (quote add) variable 1)))
+
+; Legacy test 806
+(defmacro decf (variable) (list 'set variable (list 'sub variable 1)))
+=> (macro (variable) (list (quote set) variable (list (quote sub) variable 1)))
+
+; Legacy test 807
+(set incf-test 10)
+=> 10
+
+; Legacy test 808
+(incf incf-test)
+=> 11
+
+; Legacy test 809
+incf-test
+=> 11
+
+; Legacy test 810
+(incf incf-test)
+=> 12
+
+; Legacy test 811
+incf-test
+=> 12
+
+; Legacy test 812
+(decf incf-test)
+=> 11
+
+; Legacy test 813
+incf-test
+=> 11
+
+; Legacy test 814
+(decf incf-test)
+=> 10
+
+; Legacy test 815
+incf-test
+=> 10
+
+; Legacy test 816
+(set incf-test -1)
+=> -1
+
+; Legacy test 817
+(incf incf-test)
+=> 0
+
+; Legacy test 818
+(decf incf-test)
+=> -1
+
+; Legacy test 819
+(macroexpand '(incf counter))
+=> (set counter (add counter 1))
+
+; Legacy test 820
+(macroexpand '(decf counter))
+=> (set counter (sub counter 1))
+
+; Legacy test 821
+(defmacro begin (first second) (list 'car (list 'cdr (list 'list first second))))
+=> (macro (first second) (list (quote car) (list (quote cdr) (list (quote list) first second))))
+
+; Legacy test 822
+(begin 10 20)
+=> 20
+
+; Legacy test 823
+(begin (add 1 2) (mul 3 4))
+=> 12
+
+; Legacy test 824
+(begin "hello" "world")
+=> "world"
+
+; Legacy test 825
+(begin 42 ())
+=> ()
+
+; Legacy test 826
+(begin () 42)
+=> 42
+
+; Legacy test 827
+(begin '(a b) '(c d))
+=> (c d)
+
+; Legacy test 828
+(set begin-test 0)
+=> 0
+
+; Legacy test 829
+(begin (set begin-test 10) (incf begin-test))
+=> 11
+
+; Legacy test 830
+begin-test
+=> 11
+
+; Legacy test 831
+(begin (incf begin-test) (incf begin-test))
+=> 13
+
+; Legacy test 832
+begin-test
+=> 13
+
+; Legacy test 833
+(begin (set begin-test 100) (begin (incf begin-test) (incf begin-test)))
+=> 102
+
+; Legacy test 834
+begin-test
+=> 102
+
+; Legacy test 835
+(defmacro swap (a b) (list 'let (list (list 'swap-temp-a a) (list 'swap-temp-b b)) (list 'begin (list 'set a 'swap-temp-b) (list 'set b 'swap-temp-a))))
+=> (macro (a b) (list (quote let) (list (list (quote swap-temp-a) a) (list (quote swap-temp-b) b)) (list (quote begin) (list (quote set) a (quote swap-temp-b)) (list (quote set) b (quote swap-temp-a)))))
+
+; Legacy test 836
+(set swap-x 10)
+=> 10
+
+; Legacy test 837
+(set swap-y 20)
+=> 20
+
+; Legacy test 838
+(swap swap-x swap-y)
+=> 10
+
+; Legacy test 839
+swap-x
+=> 20
+
+; Legacy test 840
+swap-y
+=> 10
+
+; Legacy test 841
+(swap swap-x swap-y)
+=> 20
+
+; Legacy test 842
+swap-x
+=> 10
+
+; Legacy test 843
+swap-y
+=> 20
+
+; Legacy test 844
+(set swap-x "hello")
+=> "hello"
+
+; Legacy test 845
+(set swap-y "world")
+=> "world"
+
+; Legacy test 846
+(swap swap-x swap-y)
+=> "hello"
+
+; Legacy test 847
+swap-x
+=> "world"
+
+; Legacy test 848
+swap-y
+=> "hello"
+
+; Legacy test 849
+(set swap-x '(1 2 3))
+=> (1 2 3)
+
+; Legacy test 850
+(set swap-y '(a b c))
+=> (a b c)
+
+; Legacy test 851
+(swap swap-x swap-y)
+=> (1 2 3)
+
+; Legacy test 852
+swap-x
+=> (a b c)
+
+; Legacy test 853
+swap-y
+=> (1 2 3)
+
+; Legacy test 854
+(defmacro if-not (condition first second) (list 'if condition second first))
+=> (macro (condition first second) (list (quote if) condition second first))
+
+; Legacy test 855
+(if-not T 10 20)
+=> 20
+
+; Legacy test 856
+(if-not () 10 20)
+=> 10
+
+; Legacy test 857
+(if-not (lt 2 3) 10 20)
+=> 20
+
+; Legacy test 858
+(if-not (lt 3 2) 10 20)
+=> 10
+
+; Legacy test 859
+(if-not T (div 1 0) 42)
+=> 42
+
+; Legacy test 860
+(if-not () 42 (div 1 0))
+=> 42
+
+; Legacy test 861
+(if-not () "yes" "no")
+=> "yes"
+
+; Legacy test 862
+(if-not T "yes" "no")
+=> "no"
+
+; Legacy test 863
+(macroexpand '(if-not condition a b))
+=> (if condition b a)
+
+; Legacy test 864
+(load "macros.lisp")
+=> T
+
+; Legacy test 865
+(set library-counter 0)
+=> 0
+
+; Legacy test 866
+(incf library-counter)
+=> 1
+
+; Legacy test 867
+(when T (incf library-counter))
+=> 2
+
+; Legacy test 868
+(unless () (incf library-counter))
+=> 3
+
+; Legacy test 869
+(begin (incf library-counter) (incf library-counter))
+=> 5
+
+; Legacy test 870
+library-counter
+=> 5
+
+; Legacy test 871
+(decf library-counter)
+=> 4
+
+; Legacy test 872
+(if-not () (incf library-counter) 0)
+=> 5
+
+; Legacy test 873
+library-counter
+=> 5
+
+; Legacy test 874
+(set library-a 100)
+=> 100
+
+; Legacy test 875
+(set library-b 200)
+=> 200
+
+; Legacy test 876
+(swap library-a library-b)
+=> 100
+
+; Legacy test 877
+library-a
+=> 200
+
+; Legacy test 878
+library-b
+=> 100
+
+; Legacy test 879
+(def make-macro-adder (n) (lambda (x) (macro-add x n)))
+=> (function (n) (lambda (x) (macro-add x n)))
+
+; Legacy test 880
+(set macro-add-five (make-macro-adder 5))
+=> (function (x) (macro-add x n))
+
+; Legacy test 881
+(macro-add-five 10)
+=> 15
+
+; Legacy test 882
+(macro-add-five 20)
+=> 25
+
+; Legacy test 883
+(set macro-add-ten (make-macro-adder 10))
+=> (function (x) (macro-add x n))
+
+; Legacy test 884
+(macro-add-ten 5)
+=> 15
+
+; Legacy test 885
+(macro-add-five 5)
+=> 10
+
+; Legacy test 886
+(let ((x 100)) (macro-add x 20))
+=> 120
+
+; Legacy test 887
+(let* ((x 10) (y (increment x))) (macro-add x y))
+=> 21
+
+; Legacy test 888
+((lambda (x) (when (lt x 10) (increment x))) 5)
+=> 6
+
+; Legacy test 889
+((lambda (x) (when (lt x 10) (increment x))) 15)
+=> ()
+
+; Legacy test 890
+(map macro-add-five '(1 2 3))
+=> (6 7 8)
+
+; Legacy test 891
+(map macro-add-ten '(1 2 3))
+=> (11 12 13)
+
+; Legacy test 892
+(map (lambda (x) (increment x)) '(1 2 3 4 5))
+=> (2 3 4 5 6)
+
+; Legacy test 893
+(map (lambda (x) (decrement x)) '(1 2 3))
+=> (0 1 2)
+
+; Legacy test 894
+(filter (lambda (x) (when (lt x 4) T)) '(1 2 3 4 5))
+=> (1 2 3)
+
+; Legacy test 895
+(filter (lambda (x) (unless (lt x 4) T)) '(1 2 3 4 5))
+=> (4 5)
+
+; Legacy test 896
+(reduce (lambda (a b) (macro-add a b)) 0 '(1 2 3 4 5))
+=> 15
+
+; Legacy test 897
+(reduce (lambda (a b) (macro-add a b)) 100 ())
+=> 100
+
+; Legacy test 898
+(map (lambda (x) (if-not (lt x 3) x 0)) '(1 2 3 4 5))
+=> (0 0 3 4 5)
+
+; Legacy test 899
+(reduce reduce-add 0 (map (lambda (x) (increment x)) '(1 2 3)))
+=> 9
+
+; Legacy test 900
+(map (lambda (x) (macro-quote x)) '(1 2 3))
+=> (x x x)
+
+; Legacy test 901
+(map (lambda (x) (macroexpand '(increment x))) '(1 2 3))
+=> ((add x 1) (add x 1) (add x 1))
+
+; Legacy test 902
+(set final-counter 0)
+=> 0
+
+; Legacy test 903
+(macroexpand '(incf final-counter))
+=> (set final-counter (add final-counter 1))
+
+; Legacy test 904
+final-counter
+=> 0
+
+; Legacy test 905
+(eval (macroexpand '(incf final-counter)))
+=> 1
+
+; Legacy test 906
+final-counter
+=> 1
+
+; Legacy test 907
+(begin (incf final-counter) (incf final-counter))
+=> 3
+
+; Legacy test 908
+final-counter
+=> 3
+
+; Legacy test 909
+(when () (incf final-counter))
+=> ()
+
+; Legacy test 910
+final-counter
+=> 3
+
+; Legacy test 911
+(unless T (incf final-counter))
+=> ()
+
+; Legacy test 912
+final-counter
+=> 3
+
+; Legacy test 913
+(when T (incf final-counter))
+=> 4
+
+; Legacy test 914
+final-counter
+=> 4
+
+; Legacy test 915
+(unless () (incf final-counter))
+=> 5
+
+; Legacy test 916
+final-counter
+=> 5
+
+; Legacy test 917
+(load "integration.lisp")
+=> 36
+
+; Legacy test 918
+integration-counter
+=> 1
+
+; Legacy test 919
+(triple 10)
+=> 30
+
+; Legacy test 920
+(process-numbers '(1 2 3 4 5 6))
+=> 36
+
+; Legacy test 921
+(process-numbers '(2 4 6 8))
+=> 60
+
+; Legacy test 922
+(process-numbers '(1 3 5))
+=> 0
+
+; Legacy test 923
+(process-numbers ())
+=> 0
+
+; Legacy test 924
+(run-process '(2 4 6 8))
+=> 60
+
+; Legacy test 925
+integration-counter
+=> 2
+
+; Legacy test 926
+(run-process '(1 3 5))
+=> 0
+
+; Legacy test 927
+integration-counter
+=> 3
+
+; Legacy test 928
+(run-process ())
+=> 0
+
+; Legacy test 929
+integration-counter
+=> 4

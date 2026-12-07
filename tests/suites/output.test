@@ -1,0 +1,127 @@
+; Printed-output behavior
+
+[test print integer]
+(print 42)
+=> 42
+>> 42
+
+[test print symbol]
+(print 'hello)
+=> hello
+>> hello
+
+[test print string]
+(print "hello")
+=> "hello"
+>> "hello"
+
+[test print empty string]
+(print "")
+=> ""
+>> ""
+
+[test print empty list]
+(print ())
+=> ()
+>> ()
+
+[test print list]
+(print '(1 2 3))
+=> (1 2 3)
+>> (1 2 3)
+
+[test print dotted pair]
+(print (cons 'a 'b))
+=> (a . b)
+>> (a . b)
+
+[test print computed value]
+(print (add 10 20))
+=> 30
+>> 30
+
+[test multiple prints]
+(list (print 1) (print 2) (print 3))
+=> (1 2 3)
+>> 1
+>> 2
+>> 3
+
+[test nested prints]
+(print (print 10))
+=> 10
+>> 10
+>> 10
+
+[test silent arithmetic]
+(add 10 20)
+=> 30
+>>!
+
+[test silent assignment]
+(set x 100)
+=> 100
+>>!
+
+[test conditional true output]
+(if T (print 10) (print 20))
+=> 10
+>> 10
+
+[test conditional false output]
+(if () (print 10) (print 20))
+=> 20
+>> 20
+
+[test output before error]
+(list (print 10) (div 1 0))
+!=> Division by zero
+>> 10
+
+[test error without output]
+(div 1 0)
+!=> Division by zero
+>>!
+
+[test output isolation]
+(print 10)
+=> 10
+>> 10
+
+(add 2 3)
+=> 5
+>>!
+
+(print 20)
+=> 20
+>> 20
+
+[test function output]
+(def display (x) (print x))
+=> (function (x) (print x))
+>>!
+
+(display 50)
+=> 50
+>> 50
+
+[test higher order output]
+(map (lambda (x) (print x)) '(1 2 3))
+=> (1 2 3)
+>> 1
+>> 2
+>> 3
+
+[test escaped newline output]
+(print "hello\nworld")
+=> "hello\nworld"
+>> "hello\nworld"
+
+[test macro output]
+(defmacro display (x) (list 'print x))
+=> (macro (x) (list (quote print) x))
+>>!
+
+(display 100)
+=> 100
+>> 100

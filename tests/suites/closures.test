@@ -1,0 +1,60 @@
+; Lambda expressions and lexical environments
+
+[test anonymous function]
+((lambda (x) (mul x x)) 5)
+=> 25
+
+[test multiple parameters]
+((lambda (x y) (add x y)) 10 20)
+=> 30
+
+[test stored lambda]
+(set square (lambda (x) (mul x x)))
+=> (function (x) (mul x x))
+
+(square 5)
+=> 25
+
+[test captured variable]
+(set f (let ((x 10))
+    (lambda (y) (add x y))))
+=> (function (y) (add x y))
+
+(f 5)
+=> 15
+
+[test lexical shadowing]
+(set f (let ((x 10))
+    (lambda (y) (add x y))))
+=> (function (y) (add x y))
+
+(let ((x 100)) (f 5))
+=> 15
+
+[test closure factory]
+(def make-adder (x)
+    (lambda (y) (add x y)))
+=> (function (x) (lambda (y) (add x y)))
+
+(set add-five (make-adder 5))
+=> (function (y) (add x y))
+
+(add-five 10)
+=> 15
+
+[test independent closures]
+(def make-adder (x)
+    (lambda (y) (add x y)))
+=> (function (x) (lambda (y) (add x y)))
+
+(set add-five (make-adder 5))
+=> (function (y) (add x y))
+
+(set add-ten (make-adder 10))
+=> (function (y) (add x y))
+
+(add-five 100)
+=> 105
+
+(add-ten 100)
+=> 110

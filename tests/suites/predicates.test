@@ -1,0 +1,73 @@
+; Predicate operations
+
+[test nil true]
+(nil? ())
+=> T
+
+[test nil false]
+(nil? '(a))
+=> ()
+
+[test atom true]
+(atom? 'hello)
+=> T
+
+[test atom false]
+(atom? '(a b))
+=> ()
+
+[test proper list]
+(list? '(a b c))
+=> T
+
+[test empty list]
+(list? ())
+=> T
+
+[test improper list]
+(list? (cons 'a 'b))
+=> ()
+
+[test equal atoms]
+(eq? 'a 'a)
+=> T
+
+[test unequal atoms]
+(eq? 'a 'b)
+=> ()
+
+[test shallow list equality]
+(eq? '(a b) '(a b))
+=> ()
+
+[test structural equality]
+(equal? '(a b) '(a b))
+=> T
+
+[test nested structural equality]
+(equal? '((a b) c) '((a b) c))
+=> T
+
+[test structural inequality]
+(equal? '(a b) '(a c))
+=> ()
+
+[test less than true]
+(lt 2 5)
+=> T
+
+[test less than false]
+(lt 5 2)
+=> ()
+
+[test less than equal]
+(lt 5 5)
+=> ()
+
+[test string predicate true]
+(string? "hello")
+=> T
+
+[test string predicate false]
+(string? 'hello)
+=> ()

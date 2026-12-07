@@ -1,0 +1,61 @@
+; List operations
+
+[test empty list]
+(list)
+=> ()
+
+[test single element]
+(list 10)
+=> (10)
+
+[test multiple elements]
+(list 1 2 3)
+=> (1 2 3)
+
+[test evaluated elements]
+(list (add 1 2) (mul 3 4))
+=> (3 12)
+
+[test nested lists]
+(list (list 1 2) (list 3 4))
+=> ((1 2) (3 4))
+
+[test car]
+(car '(a b c))
+=> a
+
+[test cdr]
+(cdr '(a b c))
+=> (b c)
+
+[test cons onto empty]
+(cons 'a ())
+=> (a)
+
+[test cons onto list]
+(cons 'a '(b c))
+=> (a b c)
+
+[test dotted pair]
+(cons 'a 'b)
+=> (a . b)
+
+[test dotted pair car]
+(car (cons 'a 'b))
+=> a
+
+[test dotted pair cdr]
+(cdr (cons 'a 'b))
+=> b
+
+[test nested car]
+(car (car '((a b) c)))
+=> a
+
+[test nested cdr]
+(cdr (cdr '(a b c d)))
+=> (c d)
+
+[test list reconstruction]
+(cons (car '(a b c)) (cdr '(a b c)))
+=> (a b c)

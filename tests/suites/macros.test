@@ -1,0 +1,61 @@
+; Macro definition and expansion
+
+[setup]
+(defmacro when (condition body)
+    (list 'if condition body ()))
+=> (macro (condition body) (list (quote if) condition body ()))
+
+(defmacro incf (variable)
+    (list 'set variable (list 'add variable 1)))
+=> (macro (variable) (list (quote set) variable (list (quote add) variable 1)))
+
+[test true macro condition]
+(when T 100)
+=> 100
+
+[test false macro condition]
+(when () 100)
+=> ()
+
+[test unevaluated arguments]
+(when () (div 1 0))
+=> ()
+
+[test macro expansion]
+(macroexpand '(when T 100))
+=> (if T 100 ())
+
+[test increment variable]
+(set counter 10)
+=> 10
+
+(incf counter)
+=> 11
+
+counter
+=> 11
+
+[test repeated expansion]
+(set counter 0)
+=> 0
+
+(incf counter)
+=> 1
+
+(incf counter)
+=> 2
+
+counter
+=> 2
+
+[test too few arguments]
+(when T)
+!=> Too few macro arguments
+
+[test too many arguments]
+(when T 10 20)
+!=> Too many macro arguments
+
+[test ordinary expression expansion]
+(macroexpand '(add 2 3))
+=> (add 2 3)

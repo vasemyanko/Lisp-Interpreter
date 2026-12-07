@@ -1,0 +1,74 @@
+; Suite setup and environment isolation
+
+[setup]
+(set counter 100)
+=> 100
+
+(def square (x) (mul x x))
+=> (function (x) (mul x x))
+
+(def double (x) (mul x 2))
+=> (function (x) (mul x 2))
+
+(defmacro increment (x) (list 'set x (list 'add x 1)))
+=> (macro (x) (list (quote set) x (list (quote add) x 1)))
+
+[test initial variable]
+counter
+=> 100
+
+[test square function]
+(square 5)
+=> 25
+
+[test double function]
+(double 10)
+=> 20
+
+[test combined functions]
+(square (double 3))
+=> 36
+
+[test variable modification]
+(set counter 500)
+=> 500
+
+counter
+=> 500
+
+[test variable isolation]
+counter
+=> 100
+
+[test macro availability]
+(increment counter)
+=> 101
+
+counter
+=> 101
+
+[test macro isolation]
+counter
+=> 100
+
+[test higher order setup function]
+(map square '(1 2 3 4))
+=> (1 4 9 16)
+
+[test local scope isolation]
+(let ((counter 999)) counter)
+=> 999
+
+counter
+=> 100
+
+[test closure with setup]
+(set f (lambda (x) (add (square x) counter)))
+=> (function (x) (add (square x) counter))
+
+(f 5)
+=> 125
+
+[test final environment check]
+counter
+=> 100

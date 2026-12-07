@@ -1,0 +1,61 @@
+; Map, filter, and reduce
+
+[setup]
+(def square (x) (mul x x))
+=> (function (x) (mul x x))
+
+(def even (x) (eq? (rem x 2) 0))
+=> (function (x) (eq? (rem x 2) 0))
+
+(def sum (a b) (add a b))
+=> (function (a b) (add a b))
+
+[test map]
+(map square '(1 2 3 4))
+=> (1 4 9 16)
+
+[test map lambda]
+(map (lambda (x) (add x 1)) '(1 2 3))
+=> (2 3 4)
+
+[test map empty]
+(map square ())
+=> ()
+
+[test filter]
+(filter even '(1 2 3 4 5 6))
+=> (2 4 6)
+
+[test filter all]
+(filter even '(2 4 6))
+=> (2 4 6)
+
+[test filter none]
+(filter even '(1 3 5))
+=> ()
+
+[test filter empty]
+(filter even ())
+=> ()
+
+[test reduce sum]
+(reduce sum 0 '(1 2 3 4 5))
+=> 15
+
+[test reduce initial value]
+(reduce sum 100 '(1 2 3))
+=> 106
+
+[test reduce empty]
+(reduce sum 100 ())
+=> 100
+
+[test reduce multiplication]
+(reduce (lambda (a b) (mul a b)) 1 '(1 2 3 4 5))
+=> 120
+
+[test composed operations]
+(reduce sum 0
+    (map square
+        (filter even '(1 2 3 4 5 6))))
+=> 56

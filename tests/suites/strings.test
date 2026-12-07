@@ -1,0 +1,65 @@
+; String operations
+
+[test string literal]
+"hello"
+=> "hello"
+
+[test empty string]
+""
+=> ""
+
+[test concatenation]
+(concat "hello" " " "world")
+=> "hello world"
+
+[test empty concatenation]
+(concat)
+=> ""
+
+[test string length]
+(length "hello")
+=> 5
+
+[test empty string length]
+(length "")
+=> 0
+
+[test unicode length]
+(length "café")
+=> 4
+
+[test substring beginning]
+(substring "hello" 0 2)
+=> "he"
+
+[test substring ending]
+(substring "hello" 2 5)
+=> "llo"
+
+[test empty substring]
+(substring "hello" 2 2)
+=> ""
+
+[test full substring]
+(substring "hello" 0 5)
+=> "hello"
+
+[test string equality]
+(eq? "hello" "hello")
+=> T
+
+[test string inequality]
+(eq? "hello" "world")
+=> ()
+
+[test escaped quotation]
+"hello \"world\""
+=> "hello \"world\""
+
+[test escaped newline]
+"hello\nworld"
+=> "hello\nworld"
+
+[test escaped backslash]
+"a\\b"
+=> "a\\b"
